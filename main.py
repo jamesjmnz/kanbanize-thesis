@@ -1,4 +1,5 @@
 from customtkinter import *
+from data import *
 
 class Todo(CTk):
     def __init__(self):
@@ -36,12 +37,21 @@ class Todo(CTk):
        
 
        #content
-        self.content = CTkFrame(self, fg_color="red")
-        self.content.grid(row=1, column=1, sticky="nsew", pady=30)
+        self.length_categories = len(kanban_data["General"])
+        self.content = CTkFrame(self, fg_color="black")
+        self.content.grid(row=1, column=1, sticky="nsew", pady=20)
+        self.content.grid_rowconfigure(0, weight=1)
+
+        for i in range(self.length_categories):
+             self.content.grid_rowconfigure(0, weight=1)
+            
 
         #kanban in content
 
-        
+        for i in range(self.length_categories):
+            self.kanban = CTkFrame(self.content, fg_color="gray", width=275)
+            self.kanban.grid(row=0, column=i, sticky="ns", padx=5, pady=10)
+
 
 
 

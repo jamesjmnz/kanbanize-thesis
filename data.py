@@ -16,9 +16,6 @@ kanban_data = {
 
         ],
 
-        "Backlog": [
-
-        ]
 
     }
 }
