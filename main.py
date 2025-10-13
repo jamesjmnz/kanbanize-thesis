@@ -35,6 +35,15 @@ class Todo(CTk):
         self.right_sidebar.grid(row=0, column=1, sticky="nsew")
        
 
+       #content
+        self.content = CTkFrame(self, fg_color="red")
+        self.content.grid(row=1, column=1, sticky="nsew", pady=30)
+
+        #kanban in content
+
+        
+
+
 
 
 if __name__ == "__main__":
