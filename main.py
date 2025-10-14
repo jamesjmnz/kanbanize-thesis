@@ -34,6 +34,8 @@ class Todo(CTk):
         #right sidebar
         self.right_sidebar = CTkFrame(self.sidebar, fg_color="transparent", width=200)
         self.right_sidebar.grid(row=0, column=1, sticky="nsew")
+        for genre in kanban_data:
+            CTkButton(self.right_sidebar, text=genre).pack(padx=5, pady=5)
        
 
        #content
