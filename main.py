@@ -40,6 +40,7 @@ class Todo(CTk):
 
        #content
         self.length_categories = len(kanban_data["General"])
+        self.genre_example = kanban_data["General"]
         self.content = CTkFrame(self, fg_color="black")
         self.content.grid(row=1, column=1, sticky="nsew", pady=20)
         self.content.grid_rowconfigure(0, weight=1)
@@ -50,9 +51,17 @@ class Todo(CTk):
 
         #kanban in content
 
-        for i in range(self.length_categories):
+        for i, genre in enumerate(self.genre_example ,self.length_categories):
             self.kanban = CTkFrame(self.content, fg_color="gray", width=275)
-            self.kanban.grid(row=0, column=i, sticky="ns", padx=5, pady=10)
+            self.kanban.grid(row=0, column=i, sticky="nsew", padx=5, pady=10)
+            self.kanban.grid_propagate(False)
+            self.kanban.grid_columnconfigure(0, weight=1)
+            self.header_kanban = CTkFrame(self.kanban, height=500)
+            self.header_kanban.grid(row=0, column=0, sticky="ew", padx=5, pady=10)
+            header = CTkLabel(self.header_kanban, text=genre)
+            header.pack(padx=5, pady=5)
+
+        
 
 
 
