@@ -1,8 +1,10 @@
+from concurrent.futures import thread
 from customtkinter import *
 import time
 import threading
 import asyncio
-from desktop_notifier import DesktopNotifier
+from desktop_notifier import DesktopNotifier, Sound
+from playsound3 import playsound
 
 
 class PomodoroView:
@@ -81,7 +83,8 @@ class PomodoroView:
     # -------------------- TIMER LOGIC --------------------
     def send_notification(self, title, message):
         try:
-           asyncio.run(self.notifier.send(title=title, message=message))
+           asyncio.run(self.notifier.send(title=title, message=message, sound=Sound("alarm.mp3")))
+           threading.Thread(target= lambda: playsound("alarm.mp3")).start()
         except:
             pass
 
