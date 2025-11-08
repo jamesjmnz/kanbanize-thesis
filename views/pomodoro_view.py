@@ -1,4 +1,3 @@
-from concurrent.futures import thread
 from customtkinter import *
 import time
 import threading
@@ -118,6 +117,7 @@ class PomodoroView:
             self.session_done()
             self.app.timer_frame.configure(fg_color="transparent")
             self.app.timer_label.configure(text="")
+            
 
 
     def set_mode(self, mode):
@@ -144,6 +144,7 @@ class PomodoroView:
             self.is_running = True
             self.mode_label.configure(text=f"Mode: {self.active_mode} (Running)")
             self.app.timer_frame.configure(fg_color=self.active_color)
+
             self.disable_mode_buttons()
             self.thread = threading.Thread(target=self.update_timer, daemon=True)
             self.thread.start()

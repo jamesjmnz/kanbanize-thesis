@@ -1,5 +1,4 @@
 from datetime import datetime, timedelta
-from pydoc import text
 from customtkinter import *
 from services.base_service import load_data
 from controllers.view_controller import show_kanban, set_active
@@ -193,19 +192,18 @@ class HomeView:
     def set_filter(self, filter_name):
         self.current_filter = filter_name
 
-        if self.current_filter == "Today":
-            self.filter_today.configure(fg_color="#4a90e2", text_color="#ffffff")
-            self.filter_week.configure(fg_color="transparent", text_color="#888888")
-            self.filter_overdue.configure(fg_color="transparent", text_color="#888888")
-        elif self.current_filter == "This Week":
-            self.filter_week.configure(fg_color="#4a90e2", text_color="#ffffff")
-            self.filter_today.configure(fg_color="transparent", text_color="#888888")
-            self.filter_overdue.configure(fg_color="transparent", text_color="#888888")
-        elif self.current_filter == "Overdue":
-            self.filter_overdue.configure(fg_color="#4a90e2", text_color="#ffffff")
-            self.filter_week.configure(fg_color="transparent", text_color="#888888")
-            self.filter_today.configure(fg_color="transparent", text_color="#888888")
-        
+        filters = {
+            "Today": self.filter_today,
+            "This Week": self.filter_week,
+            "Overdue": self.filter_overdue
+        }
+
+        for name, button in filters.items():
+            if name == filter_name:
+                button.configure(fg_color="#4a90e2", text_color="#ffffff")
+            else:
+                button.configure(fg_color="transparent", text_color="#888888")
+
         self.update_header_stats()
         self.apply_filter()
 

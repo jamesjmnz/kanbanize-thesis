@@ -83,6 +83,13 @@
                 "note": "Input important dates and reminders for the month. Sync across devices to stay updated.",
                 "priority": "medium",
                 "due_date": "Nov 25, 2025 - 11:49 AM"
+            },
+            {
+                "id": 731,
+                "title": "test",
+                "note": "testsetsets",
+                "priority": "low",
+                "due_date": "Nov 08, 2025 - 09:35 AM"
             }
         ],
         "Waiting": [
@@ -383,8 +390,24 @@
                 "due_date": "Nov 08, 2025 - 09:00 PM"
             }
         ],
-        "In Progress": [],
-        "Waiting": [],
+        "In Progress": [
+            {
+                "id": "becc2abe-ab7c-4e94-a64a-eaad771da362",
+                "title": "test",
+                "note": "test",
+                "priority": "low",
+                "due_date": "Nov 14, 2025 - 09:35 AM"
+            }
+        ],
+        "Waiting": [
+            {
+                "id": "38e268e0-a086-49e6-8403-3dd5111084e5",
+                "title": "this is a test",
+                "note": "",
+                "priority": "low",
+                "due_date": "Nov 28, 2025 - 09:35 AM"
+            }
+        ],
         "Done": []
     },
     "131330": {
