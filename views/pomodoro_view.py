@@ -2,7 +2,8 @@ from customtkinter import *
 import time
 import threading
 import asyncio
-from desktop_notifier import DesktopNotifier
+from desktop_notifier import DesktopNotifier, Sound
+from playsound3 import playsound
 
 
 class PomodoroView:
@@ -81,7 +82,8 @@ class PomodoroView:
     # -------------------- TIMER LOGIC --------------------
     def send_notification(self, title, message):
         try:
-           asyncio.run(self.notifier.send(title=title, message=message))
+           asyncio.run(self.notifier.send(title=title, message=message, sound=Sound("alarm.mp3")))
+           threading.Thread(target= lambda: playsound("alarm.mp3")).start()
         except:
             pass
 
@@ -115,6 +117,7 @@ class PomodoroView:
             self.session_done()
             self.app.timer_frame.configure(fg_color="transparent")
             self.app.timer_label.configure(text="")
+            
 
 
     def set_mode(self, mode):
@@ -141,6 +144,7 @@ class PomodoroView:
             self.is_running = True
             self.mode_label.configure(text=f"Mode: {self.active_mode} (Running)")
             self.app.timer_frame.configure(fg_color=self.active_color)
+
             self.disable_mode_buttons()
             self.thread = threading.Thread(target=self.update_timer, daemon=True)
             self.thread.start()

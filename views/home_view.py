@@ -1,5 +1,4 @@
 from datetime import datetime, timedelta
-from pydoc import text
 from customtkinter import *
 from services.base_service import load_data
 from controllers.view_controller import show_kanban, set_active
@@ -136,17 +135,22 @@ class HomeView:
         self.app.home_view.grid_columnconfigure(0, weight=1)
         self.app.home_view.grid_rowconfigure(0, weight=1)
         
-        empty_frame = CTkFrame(self.app.home_view, fg_color="transparent")
-        empty_frame.grid(row=0, column=0, sticky="nsew")
+        self.empty_frame = CTkFrame(self.app.home_view, fg_color="transparent")
+        self.empty_frame.grid(row=0, column=0, sticky="nsew")
+        self.empty_frame.grid_columnconfigure(0, weight=1)
+        self.empty_frame.grid_rowconfigure(0, weight=1)
+        self.empty_frame.grid_rowconfigure(4, weight=1)
+
+
 
         empty_icon = CTkLabel(self.empty_frame, text="📝", font=("Arial", 48))
-        empty_icon.grid(row=0, column=0)
+        empty_icon.grid(row=1, column=0, sticky="ew")
 
         empty_title = CTkLabel(self.empty_frame, text="No Tasks Available", font=("Poppins", 32, "bold"))
-        empty_title.grid(row=1, column=0)
+        empty_title.grid(row=2, column=0, sticky="ew")
    
         empty_subtitle = CTkLabel(self.empty_frame, text="Create some tasks in your Kanban boards to see them here.", font=("Poppins", 14))
-        empty_subtitle.grid(row=2, column=0)
+        empty_subtitle.grid(row=3, column=0, sticky="ew")
     
 
     def create_header(self):
@@ -188,19 +192,18 @@ class HomeView:
     def set_filter(self, filter_name):
         self.current_filter = filter_name
 
-        if self.current_filter == "Today":
-            self.filter_today.configure(fg_color="#4a90e2", text_color="#ffffff")
-            self.filter_week.configure(fg_color="transparent", text_color="#888888")
-            self.filter_overdue.configure(fg_color="transparent", text_color="#888888")
-        elif self.current_filter == "This Week":
-            self.filter_week.configure(fg_color="#4a90e2", text_color="#ffffff")
-            self.filter_today.configure(fg_color="transparent", text_color="#888888")
-            self.filter_overdue.configure(fg_color="transparent", text_color="#888888")
-        elif self.current_filter == "Overdue":
-            self.filter_overdue.configure(fg_color="#4a90e2", text_color="#ffffff")
-            self.filter_week.configure(fg_color="transparent", text_color="#888888")
-            self.filter_today.configure(fg_color="transparent", text_color="#888888")
-        
+        filters = {
+            "Today": self.filter_today,
+            "This Week": self.filter_week,
+            "Overdue": self.filter_overdue
+        }
+
+        for name, button in filters.items():
+            if name == filter_name:
+                button.configure(fg_color="#4a90e2", text_color="#ffffff")
+            else:
+                button.configure(fg_color="transparent", text_color="#888888")
+
         self.update_header_stats()
         self.apply_filter()
 

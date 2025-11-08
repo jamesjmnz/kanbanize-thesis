@@ -62,11 +62,11 @@
                 "due_date": "Nov 04, 2025 - 09:42 AM"
             },
             {
-                "id": 731,
-                "title": "dasdasadasdadasdasdas",
-                "note": "dsad",
-                "priority": "low",
-                "due_date": "Oct 29, 2025 - 02:20 PM"
+                "id": 1125,
+                "title": "Organize Digital Files",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "high",
+                "due_date": "Dec 08, 2025 - 07:22 PM"
             }
         ],
         "In Progress": [
@@ -85,11 +85,11 @@
                 "due_date": "Nov 25, 2025 - 11:49 AM"
             },
             {
-                "id": 1125,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "high",
-                "due_date": "Dec 08, 2025 - 07:22 PM"
+                "id": 731,
+                "title": "test",
+                "note": "testsetsets",
+                "priority": "low",
+                "due_date": "Nov 08, 2025 - 09:35 AM"
             }
         ],
         "Waiting": [
@@ -99,13 +99,6 @@
                 "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
                 "priority": "medium",
                 "due_date": "Nov 01, 2025 - 02:09 PM"
-            },
-            {
-                "id": 731,
-                "title": "test",
-                "note": "testtt gagana ba kaya kaktapos refactor",
-                "priority": "low",
-                "due_date": "Oct 28, 2025 - 10:40 PM"
             }
         ],
         "Done": [
@@ -115,6 +108,13 @@
                 "note": "Change bedsheets, wipe tables, and organize drawers. Keep the workspace tidy for better focus.",
                 "priority": "medium",
                 "due_date": "Oct 30, 2025 - 07:33 PM"
+            },
+            {
+                "id": 731,
+                "title": "test",
+                "note": "testtt gagana ba kaya kaktapos refactor",
+                "priority": "low",
+                "due_date": "Oct 28, 2025 - 10:40 PM"
             }
         ]
     },
@@ -257,59 +257,10 @@
             }
         ]
     },
-    "131324": {
-        "title": "Personal Growth",
-        "emoji": "\ud83c\udf31",
-        "Backlog": [
-            {
-                "id": 201,
-                "title": "Read 'Atomic Habits'",
-                "note": "Focus on the concept of habit stacking. Apply one strategy this week.",
-                "priority": "medium",
-                "due_date": "Nov 07, 2025 - 08:15 PM"
-            }
-        ],
-        "To Do": [
-            {
-                "id": 203,
-                "title": "Watch Self-Discipline Talk",
-                "note": "Review TEDx video on productivity and resilience.",
-                "priority": "medium",
-                "due_date": "Nov 05, 2025 - 04:10 PM"
-            }
-        ],
-        "In Progress": [],
-        "Waiting": [
-            {
-                "id": 205,
-                "title": "Book Therapy Session",
-                "note": "Waiting for available slot next week from Dr. Lopez.",
-                "priority": "medium",
-                "due_date": "Nov 03, 2025 - 03:20 PM"
-            }
-        ],
-        "Done": [
-            {
-                "id": 202,
-                "title": "Learn Meditation Basics",
-                "note": "Try a 5-minute daily session using Headspace or Calm app.",
-                "priority": "low",
-                "due_date": "Nov 14, 2025 - 07:00 AM"
-            }
-        ]
-    },
     "131325": {
         "title": "Fitness & Health",
         "emoji": "\ud83d\udcaa",
-        "Backlog": [
-            {
-                "id": 301,
-                "title": "Plan Weekly Meal Prep",
-                "note": "Focus on high-protein meals and balanced macros.",
-                "priority": "medium",
-                "due_date": "Nov 01, 2025 - 10:00 AM"
-            }
-        ],
+        "Backlog": [],
         "To Do": [
             {
                 "id": 302,
@@ -326,7 +277,15 @@
                 "due_date": "Nov 11, 2025 - 07:00 AM"
             }
         ],
-        "In Progress": [],
+        "In Progress": [
+            {
+                "id": 301,
+                "title": "Plan Weekly Meal Prep",
+                "note": "Focus on high-protein meals and balanced macros.",
+                "priority": "medium",
+                "due_date": "Nov 01, 2025 - 10:00 AM"
+            }
+        ],
         "Waiting": [],
         "Done": []
     },
@@ -431,8 +390,24 @@
                 "due_date": "Nov 08, 2025 - 09:00 PM"
             }
         ],
-        "In Progress": [],
-        "Waiting": [],
+        "In Progress": [
+            {
+                "id": "becc2abe-ab7c-4e94-a64a-eaad771da362",
+                "title": "test",
+                "note": "test",
+                "priority": "low",
+                "due_date": "Nov 14, 2025 - 09:35 AM"
+            }
+        ],
+        "Waiting": [
+            {
+                "id": "38e268e0-a086-49e6-8403-3dd5111084e5",
+                "title": "this is a test",
+                "note": "",
+                "priority": "low",
+                "due_date": "Nov 28, 2025 - 09:35 AM"
+            }
+        ],
         "Done": []
     },
     "131330": {
@@ -579,8 +554,8 @@
         "Waiting": [],
         "Done": []
     },
-    "04211711-5925-4241-a2ad-22d2f2046879": {
-        "title": "dasdsadsss",
+    "dcc5f4bc-24f7-4eb0-9937-8e7ba5877b97": {
+        "title": "weweqeqeqweqw",
         "emoji": "\ud83d\ude48",
         "Backlog": [],
         "To-Do": [],

@@ -1,11 +1,11 @@
 from .base_service import load_data, save_data
+import uuid
 
 def create_task(genre, category, title, note, priority, date):
+    new_id = uuid.uuid4()
     data = load_data()
-    new_id = 731
-
     new_task = {
-        "id": new_id,
+        "id": str(new_id),
         "title": title,
         "note": note,
         "priority": priority,

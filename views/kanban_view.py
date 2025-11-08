@@ -31,28 +31,24 @@ class TaskCard(CTkFrame):
         header_card = CTkFrame(self, fg_color="transparent")
         header_card.pack(anchor="w", fill="x", pady=0)
         header_card.grid_columnconfigure(0, weight=1)
-       
-        if category != "Done":
-            CTkFrame(header_card,fg_color=color, width=80, height=5).grid(row=0, column=0, sticky="w",  padx=5, pady=(0,0))
-    
-            three_dots = CTkButton(header_card, text="⋮", width=25, height=0, fg_color="transparent", hover_color="#3E3D44", corner_radius = 8)
-            three_dots.grid(row=0, column=1, pady=(5,0), padx=2)
-            three_dots.bind("<Button-1>", self.show_menu)
-            CTkLabel(self, wraplength=250, text=title, font=("Poppins", 14)).pack(anchor="w", padx=5, pady=(0))
-            CTkLabel(self, text_color="#727272", wraplength=220, text=note, justify="left", font=("Poppins", 11, "normal")).pack(anchor="w", padx=5, pady=0)
-            CTkLabel(self, text_color=date_color, text=due_date, justify="left", font=("Poppins", 10)).pack(anchor="w", padx=5, pady=(0,10))
-        else:
-            CTkFrame(header_card,fg_color=color, width=80, height=5).grid(row=0, column=0, sticky="w",  padx=5, pady=(0,0))
-    
-            three_dots = CTkButton(header_card, text="⋮", width=25, height=0, fg_color="transparent", hover_color="#3E3D44", corner_radius = 8)
-            three_dots.grid(row=0, column=1, pady=(5,0), padx=2)
-            three_dots.bind("<Button-1>", self.show_menu)
-            CTkLabel(self, wraplength=250, text=title, text_color="#727272", font=("Poppins", 14, "overstrike")).pack(anchor="w", padx=5, pady=(0))
-            CTkLabel(self, text_color="#727272", wraplength=220, text=note, justify="left", font=("Poppins", 11, "overstrike")).pack(anchor="w", padx=5, pady=0)
-            CTkLabel(self, text_color=date_color, text=due_date, justify="left", font=("Poppins", 10)).pack(anchor="w", padx=5, pady=(0,10))
 
+        CTkFrame(header_card, fg_color=color, width=80, height=5).grid(row=0, column=0, sticky="w", padx=5, pady=(0,0))
+        three_dots = CTkButton(header_card, text="⋮", width=25, height=0, fg_color="transparent", hover_color="#3E3D44", corner_radius=8)
+        three_dots.grid(row=0, column=1, pady=(5,0), padx=2)
+        three_dots.bind("<Button-1>", self.show_menu)
+
+        is_done = category == "Done"
+        title_font = ("Poppins", 14, "overstrike") if is_done else ("Poppins", 14)
+        title_color = "#727272" if is_done else None
+        note_font = ("Poppins", 11, "overstrike") if is_done else ("Poppins", 11, "normal")
+
+        CTkLabel(self, wraplength=250, text=title, text_color=title_color, font=title_font).pack(anchor="w", padx=5, pady=(0))
         
-    
+        if len(note.strip()) >= 1:
+            CTkLabel(self, text_color="#727272", wraplength=220, text=note, justify="left", font=note_font).pack(anchor="w", padx=5, pady=0)
+
+        CTkLabel(self, text_color=date_color, text=due_date, justify="left", font=("Poppins", 10)).pack(anchor="w", padx=5, pady=(0,10))
+
         self.menu = tk.Menu(self, tearoff=0, bg="#2b2b2b", fg="white", activebackground="#565b5e", font=("Poppins", 10))
         columns = ["Backlog", "To Do", "In Progress", "Waiting", "Done"]
         for c in columns:
@@ -112,8 +108,8 @@ class KanbanView:
                 color = "#3E3D44" if genre_id == self.app.active_section else "transparent"
 
 
-                total_tasks = sum((len(tasks)for key, tasks in genre_data.items() if isinstance(tasks, list)  ))
-                btn_frame = CTkFrame(self.app.right_sidebar, fg_color=color, corner_radius=10, cursor="hand" )
+                total_tasks = sum(len(tasks) for key, tasks in genre_data.items() if isinstance(tasks, list))
+                btn_frame = CTkFrame(self.app.right_sidebar, fg_color=color, corner_radius=10, cursor="hand")
                 btn_frame.pack(fill="x", padx=5, pady=5)
                 btn_frame.grid_columnconfigure(0, weight=1)
                 btn_frame.grid_columnconfigure(1, weight=0)
@@ -161,9 +157,6 @@ class KanbanView:
                         tasks = self.sort_by_date(tasks, reverse=False)
                     elif sort == "Date ↓":
                         tasks = self.sort_by_date(tasks, reverse=True)
-                else:
-                    pass
-                    
 
                 kanban_frame = CTkFrame(self.app.kanban_view, fg_color="#3e3d44", width=275, corner_radius=20)
                 kanban_frame.grid(row=0, column=i, sticky="ne", padx=5, pady=10)
@@ -183,10 +176,8 @@ class KanbanView:
                 else:
                     card_content = CTkFrame(kanban_frame, fg_color="transparent")
                     card_content.grid(row=1, column=0, sticky="nsew", pady=0, padx=5)
-            
-                
-                
-                if len(tasks) >=1:
+
+                if len(tasks) >= 1:
                     for t in tasks:
                         TaskCard(card_content, t["title"], t["note"], t["due_date"], t["priority"], t["id"], category=category, genre_id=genre_id, delete_callback=delete_task_final, edit_callback = open_edit_modal, app=self.app).pack(fill="x", pady=5)
                 else:
@@ -209,10 +200,7 @@ class KanbanView:
 
     def sort_by_priority(self, tasks, reverse=True):
         priority_order = {"high": 1, "medium": 2, "low": 3}
-        return sorted(tasks, key= lambda t: priority_order[t["priority"]], reverse=reverse)
-    
-    def sort_by_date(self, tasks, reverse=True):
-        return sorted(tasks, key= lambda t: datetime.strptime(t["due_date"], "%b %d, %Y - %I:%M %p"), reverse=reverse)
+        return sorted(tasks, key=lambda t: priority_order[t["priority"]], reverse=reverse)
 
-    
-    
+    def sort_by_date(self, tasks, reverse=True):
+        return sorted(tasks, key=lambda t: datetime.strptime(t["due_date"], "%b %d, %Y - %I:%M %p"), reverse=reverse)
