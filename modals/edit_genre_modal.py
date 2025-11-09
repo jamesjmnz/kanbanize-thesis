@@ -1,4 +1,5 @@
 from customtkinter import *
+from services.base_service import load_data, load_emoji
 from services.genre_service import edit_genre
 from CTkMessagebox import CTkMessagebox
 from utils.center_modal import center_modal
@@ -66,6 +67,8 @@ class EditGenreModal(CTkToplevel):
     def save(self):
         emoji = self.emoji_entry.get().strip()
         title = self.title_entry.get().strip()
+        load_emojis = load_emoji()
+        emojis = load_emojis["emojis"]
 
         missing = []
         if not emoji:
@@ -77,7 +80,12 @@ class EditGenreModal(CTkToplevel):
             msg.get()
             self.focus_force()
             return
-
+        if emoji not in emojis:
+            msg = CTkMessagebox(title="Invalid Input", message="Please enter a valid emoji", option_1="Continue", button_color=("#2a2a2a"))
+            msg.get()
+            self.focus_force()
+            return
+            
         edit_genre(self.genre_id, emoji, title)
         self.destroy()
         self.refresh_header()
