@@ -123,6 +123,8 @@ class EditTaskModal(CTkToplevel):
             self.focus_force()
             return
 
+        
+
         update_task(self.task_id, title, note, priority, due_date, self.section, self.category)
         self.on_add()
         self.destroy()

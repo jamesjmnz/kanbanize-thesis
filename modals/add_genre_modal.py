@@ -78,15 +78,25 @@ class AddGenre(CTkToplevel):
 
 
         if not emoji:
+           
             missing.append("Emoji")
+            msg5 = CTkMessagebox(title="Emoji Field", message="Please input valid emoji.", icon="warning", option_1="Continue", button_color=("2a2a2a"))
+            msg5.get()
+            self.focus_force()
+            
+            return
+            
+
         if not title:
             missing.append("Title")
         
         if len(emoji) >=1:
             if emoji not in emojis:
-                msg2 = CTkMessagebox(title="Emoji Field", message="Please input valid emoji.", icon="warning", option_1="Continue", button_color=("2a2a2a"))
+                
+                msg2 = CTkMessagebox(title="Emoji Field", message="Please input valid emoji.", icon="warning", option_1="Continue", button_color=("#2a2a2a"))
                 msg2.get()
                 self.focus_force()
+               
                 return
 
         if missing:
@@ -94,6 +104,11 @@ class AddGenre(CTkToplevel):
             msg.get()
             self.focus_force()
             return
+
+
+
+        
+        
         print(id)
         add_genre(id, title, emoji)
         self.set_active_creator(self, str(id))
