@@ -19,5 +19,5 @@ def move_task_final(app, genre_id, from_category, to_category, task_id):
 
 def delete_all_task(app, genre_id, category):
     erase_all_task(genre_id, category)
-    app.kanban_manager.load_kanban(genre_id)
+    app.kanban_manager.load_kanban(genre_id, app.sort_active, app.sort_prio_active)
     app.kanban_manager.build_sidebar()

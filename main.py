@@ -15,6 +15,7 @@ class Todo(CTk):
         super().__init__()
         self.title("Kanbanize")
         self.geometry("1920x1080")
+        self.state("zoomed")
         set_default_color_theme("custom_theme.json")
         self.configure(fg_color="#1a191e")
         self.grid_columnconfigure(1, weight=1)
@@ -74,6 +75,11 @@ class Todo(CTk):
         if self.kanban_data:
             self.create_header_buttons()
 
+        self.pomodoro_frame2 = CTkFrame(self.header, fg_color="transparent")
+        self.pomodoro_frame2.grid(row=0, column=1, sticky="e", pady=(20,0))
+        self.pomodoro_label2 = CTkLabel(self.pomodoro_frame2, text="", font=("Poppins", 14))
+        self.pomodoro_label2.grid(row=0, column=0, sticky="w", padx=4, pady=2.5)
+
     def load_icons(self):
         self.delete_logo = CTkImage(light_image=Image.open("assets/delete_icon.png"), dark_image=Image.open("assets/delete_icon.png"), size=(12,12))
         self.edit_logo = CTkImage(light_image=Image.open("assets/edit_icon.png"), size=(12,12))
@@ -91,9 +97,32 @@ class Todo(CTk):
         self.sort_options = CTkComboBox(self.sort_frame, values=sort_values, command=lambda value: sort_kanban(self, self.active_section))
         self.sort_options.set("Default")
         self.sort_options.grid(row=0, column=1, sticky='w', padx=0)
+       
+
+
+        self.sort_prio_frame = CTkFrame(self.header_filters, fg_color="transparent")
+        self.sort_prio_frame.grid(row=0, column=1 ,sticky="w", padx=(0,50))
+        sort_prio_label = CTkLabel(self.sort_prio_frame, text="Sort by Priority:",font=("Poppins", 16))
+        sort_prio_label.grid(row=0, column=0, sticky="w", padx=(0,10))
+        sort_prio_values = ["Default", "low", "medium", "high"]
+        self.sort_prio_options = CTkComboBox(self.sort_prio_frame, values=sort_prio_values, command=lambda v: sort_kanban(self, self.active_section))
+        self.sort_prio_active = "Default"
+        self.sort_prio_options.set("Default")
+        self.sort_prio_options.grid(row=0, column=1, sticky="w")
+
+        self.search_frame = CTkFrame(self.header_filters, fg_color="transparent")
+        self.search_frame.grid(row=0, column=2, sticky="w", padx=(0,50))
+        search_label = CTkLabel(self.search_frame, text="Search Task:", font=("Poppins", 16))
+        search_label.grid(row=0, column=0, sticky="w", padx=(0,10 ))
+        self.search_entry = CTkEntry(self.search_frame, placeholder_text="Search...", width=200)
+        self.search_entry.grid(row=0, column=1, sticky="w")
+
+        self.search_entry.bind("<KeyRelease>", lambda e: sort_kanban(self, self.active_section))
+
         self.header_divider = CTkFrame(self.header, height=2, fg_color="#3E3D44", width=1200)
         self.header_divider.grid(row=2, column=0, sticky="ew", padx=(10,0), pady=(10,0))
         self.header_divider.grid_propagate(False)
+
 
     def create_sidebar(self):
         self.sidebar = CTkFrame(self, fg_color="#3E3D44", width=100)

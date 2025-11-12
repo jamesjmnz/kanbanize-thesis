@@ -1,6 +1,6 @@
 from customtkinter import *
 from services.genre_service import add_genre
-from services.base_service import load_emoji
+from services.base_service import load_data, load_emoji
 from CTkMessagebox import CTkMessagebox
 from utils.center_modal import center_modal
 import uuid
@@ -74,25 +74,22 @@ class AddGenre(CTkToplevel):
         emoji = self.emoji_entry.get()
         emojis_first = load_emoji()
         emojis = emojis_first["emojis"]
+        data = load_data()
         missing = []
 
 
         if not emoji:
-           
             missing.append("Emoji")
             msg5 = CTkMessagebox(title="Emoji Field", message="Please input valid emoji.", icon="warning", option_1="Continue", button_color=("2a2a2a"))
             msg5.get()
             self.focus_force()
-            
             return
-            
 
         if not title:
             missing.append("Title")
         
         if len(emoji) >=1:
             if emoji not in emojis:
-                
                 msg2 = CTkMessagebox(title="Emoji Field", message="Please input valid emoji.", icon="warning", option_1="Continue", button_color=("#2a2a2a"))
                 msg2.get()
                 self.focus_force()
@@ -100,11 +97,17 @@ class AddGenre(CTkToplevel):
                 return
 
         if missing:
-            msg = CTkMessagebox(title="Missing Input", message=f"Please fill in the following field(s): {', '.join(missing)}", icon="warning", option_1="OK", button_color=("2a2a2a"))
+            msg = CTkMessagebox(title="Missing Input", message=f"Please fill in the following field(s): {', '.join(missing)}", icon="warning", option_1="OK", button_color=("#2a2a2a"))
             msg.get()
             self.focus_force()
             return
 
+        for genre_id, genre_data in data.items():
+            if genre_data.get("title") == title:
+               msg = CTkMessagebox(title="Existing Title", message=f"The title '{title}' already exists.", icon="warning", option_1="Continue", button_color="#2a2a2a")
+               msg.get()
+               self.focus_force()
+               return
 
 
         

@@ -83,6 +83,8 @@ class HomeView:
     def __init__(self, app):
         self.app = app
         self.current_filter = "Today"
+        self.current_page = 1
+        self.tasks_per_page = 10
 
     def load_home(self):
         for widget in self.app.home_view.winfo_children():
@@ -116,10 +118,13 @@ class HomeView:
         if not self.all_tasks:
             self.show_empty_state()
             return
+
+        self.all_tasks.sort(key=lambda task_info: self.get_task_overdue(task_info["task"]))
         
         #Configure main grid
         self.app.home_view.grid_columnconfigure(0, weight=1)
         self.app.home_view.grid_rowconfigure(1, weight=1)
+        self.app.home_view.grid_rowconfigure(2, weight =0)
         
         self.create_header() # FUNC
 
@@ -128,6 +133,8 @@ class HomeView:
         self.scrollable_frame.grid(row=1, column=0, sticky="nsew")
         self.scrollable_frame.grid_columnconfigure(0, weight=1)
         self.scrollable_frame.grid_rowconfigure(0, weight=1)
+
+       
 
         self.apply_filter()
 
@@ -210,7 +217,7 @@ class HomeView:
         
 
     def update_header_stats(self):
-        filtered_tasks = self.filter_tasks(self.all_tasks, self.current_filter)
+        filtered_tasks = sorted(self.filter_tasks(self.all_tasks, self.current_filter), key=lambda task_info: self.get_task_overdue(task_info["task"]))
         self.stats_label.configure(text=f"{len(filtered_tasks)} tasks for {self.current_filter}")
 
 
@@ -224,16 +231,30 @@ class HomeView:
         except:
             return
 
+        if hasattr(self, "pagination_frame") and self.pagination_frame.winfo_exists():
+            self.pagination_frame.destroy()
+
         filtered_tasks = self.filter_tasks(self.all_tasks, self.current_filter)
 
         if not filtered_tasks:
             self.show_no_tasks_message()
             return
+
+        total_tasks = len(filtered_tasks)
+        total_pages = (total_tasks + self.tasks_per_page -1) // self.tasks_per_page if total_tasks > 1 else 1
+
+        start_idx = (self.current_page - 1) * self.tasks_per_page
+        end_idx = self.current_page * self.tasks_per_page
+
+
         
-        tasks_by_date = self.group_tasks_by_date(filtered_tasks)
+        tasks_by_date = self.group_tasks_by_date(filtered_tasks[start_idx:end_idx])
 
         for date_str, tasks in tasks_by_date.items():
             self.create_date_section(date_str, tasks)
+
+        if total_pages > 1:
+            self.show_pagination(total_pages, total_tasks)
 
     
     def filter_tasks(self, tasks, filter_type):
@@ -378,3 +399,61 @@ class HomeView:
         else:
             return date_str
         
+
+    def show_pagination(self, max_page, length_tasks):
+        
+        if self.current_page < max_page:
+            tasks_count = self.current_page * 10
+        else:
+            tasks_count = length_tasks
+
+
+
+        self.pagination_frame = CTkFrame(self.app.home_view, fg_color="transparent", height=60)
+        self.pagination_frame.grid(row=2, column=0, sticky="ew")
+        self.pagination_frame.grid_columnconfigure(0, weight=1)
+
+        self.info_frame = CTkFrame(self.pagination_frame, fg_color="transparent")
+        self.info_frame.grid(row=0, column=0, sticky="w", pady=10)
+        self.info_tasks_label = CTkLabel(self.info_frame, text=f"Showing {tasks_count} out of {length_tasks} tasks", font=("Poppins", 12))
+        self.info_tasks_label.grid(row=0, column=0, sticky="w", padx=10)
+        self.info_pages_label = CTkLabel(self.info_frame, text=f"Page {self.current_page} out of {max_page}", font=("Poppins", 12))
+        self.info_pages_label.grid(row=0, column=1, sticky="w", padx=25)
+
+        self.buttons_frame = CTkFrame(self.pagination_frame, fg_color="transparent")
+        self.buttons_frame.grid(row=0, column=1, sticky="e", pady=10)
+        self.prev_btn = CTkButton(self.buttons_frame, text="Previous", command=self.go_to_prev, state="disabled" if self.current_page == 1 else "normal")
+        self.prev_btn.grid(row=0, column=0, sticky="w", padx=10,)
+
+        page_numbers = self.get_page_num(max_page)
+
+        for page in page_numbers:
+            page_btn = CTkButton(self.buttons_frame, text=str(page), width=30, fg_color="#4a90e2" if page == self.current_page else "#2a2a2a", command=lambda p=page: self.go_to_page(p))
+            page_btn.grid(row=0, column=page, padx=5, pady=3)
+
+        self.next_btn = CTkButton(self.buttons_frame, text="Next", command=self.go_to_next, state="disabled" if self.current_page == max_page else "normal")
+        self.next_btn.grid(row=0, column=6, sticky="w", padx=10)
+
+    
+    def go_to_next(self):
+        self.current_page += 1
+        self.apply_filter()
+
+    def go_to_prev(self):
+        self.current_page -= 1
+        self.apply_filter()
+
+
+    def go_to_page(self, page_num):
+        self.current_page = page_num
+        self.apply_filter()
+
+    
+    def get_page_num(self, max_pages, max_visible=5):
+        start_page = max(1, self.current_page - max_visible // 2)
+        end_page = min(max_pages, start_page  + max_visible - 1)
+
+        if end_page - start_page + 1  < max_visible:
+            start_page = max(1, end_page - max_visible + 1)
+
+        return list(range(start_page, end_page + 1))

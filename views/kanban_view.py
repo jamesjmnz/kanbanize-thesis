@@ -131,7 +131,7 @@ class KanbanView:
                 emoji_label.bind("<Button-1>", lambda e, g=genre_id: set_active(self.app, g))
 
 
-    def load_kanban(self, genre_id, sort=None):
+    def load_kanban(self, genre_id, sort=None, sort_prio="Default", search_query=None):
         for widget in self.app.kanban_view.winfo_children():
             widget.destroy()
 
@@ -145,9 +145,21 @@ class KanbanView:
             genre_data = self.kanban_data[genre_id]
       
 
+
             for i, (category, tasks) in enumerate(genre_data.items()):
+
                 if category in ["emoji", "title"]:
                     continue
+
+                if sort_prio != "Default":
+                    tasks = [task for task in tasks if task["priority"] == sort_prio]
+                
+                if search_query and len(search_query.strip()) > 1:
+                    tasks = [task for task in tasks if search_query.lower() in task["title"].lower()]
+                
+                    
+
+
                 if sort and sort != "Default":
                     if sort == "Priority ↓":
                         tasks = self.sort_by_priority(tasks, reverse=True)
@@ -181,7 +193,7 @@ class KanbanView:
                     for t in tasks:
                         TaskCard(card_content, t["title"], t["note"], t["due_date"], t["priority"], t["id"], category=category, genre_id=genre_id, delete_callback=delete_task_final, edit_callback = open_edit_modal, app=self.app).pack(fill="x", pady=5)
                 else:
-                    CTkLabel(card_content, text="No tasks yet.", font=("Poppins", 15, "bold")).pack(padx=40, pady=20, fill="x")
+                    CTkLabel(card_content, text="No tasks found.", font=("Poppins", 15, "bold")).pack(padx=40, pady=20, fill="x")
 
                 footer_kanban = CTkFrame(kanban_frame, fg_color="transparent")
                 footer_kanban.grid(row=2, column=0, sticky="ew", padx=5, pady=10)

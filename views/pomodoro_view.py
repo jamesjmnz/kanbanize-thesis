@@ -101,6 +101,7 @@ class PomodoroView:
             self.active_time -= 1
             self.timer_label.configure(text=self.format_time(self.active_time))
             self.app.timer_label.configure(text=self.format_time(self.active_time))
+            self.app.pomodoro_label2.configure(text=self.format_time(self.active_time))
 
         if self.is_running and self.active_time == 0:
             self.is_running = False
@@ -117,6 +118,8 @@ class PomodoroView:
             self.session_done()
             self.app.timer_frame.configure(fg_color="transparent")
             self.app.timer_label.configure(text="")
+            self.app.pomodoro_frame2.configure(fg_color="transparent")
+            self.app.pomodoro_label2.configure(text="")
             
 
 
@@ -144,6 +147,8 @@ class PomodoroView:
             self.is_running = True
             self.mode_label.configure(text=f"Mode: {self.active_mode} (Running)")
             self.app.timer_frame.configure(fg_color=self.active_color)
+            self.app.pomodoro_frame2.configure(fg_color=self.active_color)
+            
 
             self.disable_mode_buttons()
             self.thread = threading.Thread(target=self.update_timer, daemon=True)
@@ -171,6 +176,8 @@ class PomodoroView:
         self.timer_label.configure(text=self.format_time(self.active_time))
         self.app.timer_label.configure(text="")
         self.app.timer_frame.configure(fg_color="transparent")
+        self.app.pomodoro_frame2.configure(fg_color="transparent")
+        self.app.pomodoro_label2.configure(text="")
         self.disable_mode_specific()
        
 

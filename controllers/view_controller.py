@@ -10,8 +10,9 @@ def set_active(app, genre_id):
     if app.active_section == genre_id:
         return
     app.active_section = genre_id
+    search_entry = app.search_entry.get()
     refresh_header(app)
-    app.kanban_manager.load_kanban(genre_id, app.sort_active)
+    app.kanban_manager.load_kanban(genre_id, app.sort_active, app.sort_prio_active, search_entry)
     app.kanban_manager.build_sidebar()
 
 def set_active_creator(app, genre_id):
