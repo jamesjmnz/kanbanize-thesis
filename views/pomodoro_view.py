@@ -74,11 +74,13 @@ class PomodoroView:
         self.reset_btn = CTkButton(self.func_frame, text="Reset", command=self.reset_timer)
         self.reset_btn.grid(row=0, column=2, sticky="ew", padx=10)
 
+       
+
+
         self.cycle_label = CTkLabel(self.main_frame, text="Cycle: 0/4", font=("Poppins", 16))
-        self.cycle_label.grid(row=6, column=0, sticky="ew", pady=(10, 0))
+        self.cycle_label.grid(row=6, column=0, sticky="ew", pady=(10,0))
 
-        self.disable_mode_specific()
-
+      
     # -------------------- TIMER LOGIC --------------------
     def send_notification(self, title, message):
         try:
@@ -214,3 +216,6 @@ class PomodoroView:
                 self.set_mode("Short Break")
         else:
             self.set_mode("Work")
+
+
+    

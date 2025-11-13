@@ -31,7 +31,7 @@ class AddTaskModal(CTkToplevel):
         self.title_frame.columnconfigure(0, weight=1)
         self.title_label = CTkLabel(self.title_frame, text="Enter title:", font=self.font)
         self.title_label.grid(row=0, column=0, columnspan=2, pady=(0, 2), sticky="w")
-        self.title_entry = CTkEntry(self.title_frame, placeholder_text="Title")
+        self.title_entry = CTkEntry(self.title_frame, placeholder_text="What do you need to do?")
         self.title_entry.grid(row=1, column=0, sticky="ew")
         self.title_entry.bind("<KeyRelease>", self.update_title_counter)
         self.title_counter = CTkLabel(self.title_frame, text=f"0/{self.max_title}")
@@ -112,12 +112,16 @@ class AddTaskModal(CTkToplevel):
         if not date:
             missing.append("Date")
 
+        
+
         if missing:
-            msg = CTkMessagebox(title="Missing input", message=f"Please fill in the following field(s): {", ".join(missing)}", icon="warning", option_1="OK", button_color=("2a2a2a"))
+            msg = CTkMessagebox(title="Missing input", message=f"Please fill in the following field(s): {", ".join(missing)}", icon="warning", option_1="OK")
             msg.get()
             self.focus_force()
 
             return
+
+        
 
            
 

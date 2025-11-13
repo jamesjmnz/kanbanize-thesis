@@ -20,9 +20,11 @@ def set_active_creator(app, genre_id):
         return
     app.master.active_section = genre_id
     refresh_header(app.master)
-    app.master.kanban_manager.load_kanban(genre_id, app.master.sort_active)
+    app.master.kanban_manager.load_kanban(genre_id)
     app.master.kanban_manager.build_sidebar()
     app.master.update_header_buttons()
+    app.master.create_header_buttons()
+
 
 def clear_main_view(app):
     app.header.grid_remove()

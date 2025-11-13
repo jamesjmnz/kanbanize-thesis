@@ -9,7 +9,7 @@ class AddGenre(CTkToplevel):
         super().__init__(master)
         self.transient(master)
         self.grab_set()
-        self.title("Add Genre")
+        self.title("Add Category")
         center_modal(self, 400, 350)
         self.resizable(False, False)
         self.set_active_creator = set_active_creator
@@ -18,14 +18,14 @@ class AddGenre(CTkToplevel):
         self.max_title = 50
 
 
-        CTkLabel(self, text="Add Genre", font=("Poppins", 18, "bold")).grid(row=0, column=0, stick="ew")
+        CTkLabel(self, text="Add Category", font=("Poppins", 18, "bold")).grid(row=0, column=0, stick="ew")
 
         emoji_frame = CTkFrame(self, fg_color="transparent")
         emoji_frame.grid(row=1, column=0, sticky="ew", padx=20, pady=10)
         emoji_frame.grid_columnconfigure(0, weight=1)
         self.emoji_label = CTkLabel(emoji_frame, text="Add Emoji", font=("Poppins", 14))
         self.emoji_label.grid(row=0, column=0, sticky="w")
-        self.emoji_entry = CTkEntry(emoji_frame, placeholder_text="Enter emoji")
+        self.emoji_entry = CTkEntry(emoji_frame, placeholder_text="Pick an emoji like 🔥, 📚, 💼...")
         self.emoji_entry.grid(row=1, column=0, sticky="ew")
         self.emoji_counter = CTkLabel(emoji_frame, text=f"0/{self.max_emoji}")
         self.emoji_counter.grid(row=2, column=0, sticky="w")
@@ -40,7 +40,7 @@ class AddGenre(CTkToplevel):
         title_frame.grid_columnconfigure(0, weight=1)
         self.title_label = CTkLabel(title_frame, text="Add Title", font=("Poppins", 14))
         self.title_label.grid(row=0, column=0, sticky="w")
-        self.title_entry = CTkEntry(title_frame, placeholder_text="Enter title:")
+        self.title_entry = CTkEntry(title_frame, placeholder_text="What category do you want to create?")
         self.title_entry.grid(row=1, column=0, sticky="ew")
         self.title_entry.bind("<KeyRelease>", self.update_title_counter)
         self.title_counter = CTkLabel(title_frame, text=f"0/{self.max_title}")
@@ -48,7 +48,7 @@ class AddGenre(CTkToplevel):
 
         
 
-        CTkButton(self, text="Add Genre", command=self.save_task).grid(row=3, column=0, sticky="ew",padx=20, pady=10)
+        CTkButton(self, text="Add Category", command=self.save_task).grid(row=3, column=0, sticky="ew",padx=20, pady=10)
 
     
 
@@ -80,7 +80,7 @@ class AddGenre(CTkToplevel):
 
         if not emoji:
             missing.append("Emoji")
-            msg5 = CTkMessagebox(title="Emoji Field", message="Please input valid emoji.", icon="warning", option_1="Continue", button_color=("2a2a2a"))
+            msg5 = CTkMessagebox(title="Emoji Field", message="Please input valid emoji.", icon="warning", option_1="Continue")
             msg5.get()
             self.focus_force()
             return
@@ -90,7 +90,7 @@ class AddGenre(CTkToplevel):
         
         if len(emoji) >=1:
             if emoji not in emojis:
-                msg2 = CTkMessagebox(title="Emoji Field", message="Please input valid emoji.", icon="warning", option_1="Continue", button_color=("#2a2a2a"))
+                msg2 = CTkMessagebox(title="Emoji Field", message="Please input valid emoji.", icon="warning", option_1="Continue")
                 msg2.get()
                 self.focus_force()
                

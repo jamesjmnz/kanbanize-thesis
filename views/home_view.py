@@ -9,6 +9,8 @@ class HomeTaskCard(CTkFrame):
         self.grid_propagate(False)
         self.genre_id = genre_id
         self.category = category
+     
+
         self.app = app
 
 
@@ -85,18 +87,17 @@ class HomeView:
         self.current_filter = "Today"
         self.current_page = 1
         self.tasks_per_page = 10
+        self.tasks_today = 0
+        self.all_tasks = []
 
     def load_home(self):
-        for widget in self.app.home_view.winfo_children():
-            widget.destroy()
-
         kanban_data = load_data()
         
         if not kanban_data:
             self.show_empty_state()
             return
         
-        self.all_tasks = []
+       
         for genre_id, genre_data in kanban_data.items():
             genre_title = genre_data.get("title", "")
             genre_emoji = genre_data.get("emoji", "")
@@ -119,12 +120,21 @@ class HomeView:
             self.show_empty_state()
             return
 
-        self.all_tasks.sort(key=lambda task_info: self.get_task_overdue(task_info["task"]))
+        for widget in self.app.home_view.winfo_children():
+            widget.destroy()
+
         
-        #Configure main grid
+        self.all_tasks.sort(key=lambda task_info: self.get_task_overdue(task_info["task"]))
+        self.tasks_today = len([task for task in self.all_tasks if self.get_task_date(task["task"]) == datetime.now().date() and self.get_task_overdue(task["task"]) > datetime.now()])
+
+       
+
+
+        # Configure main grid - consistent with empty state
         self.app.home_view.grid_columnconfigure(0, weight=1)
-        self.app.home_view.grid_rowconfigure(1, weight=1)
-        self.app.home_view.grid_rowconfigure(2, weight =0)
+        self.app.home_view.grid_rowconfigure(0, weight=0)  # Header row
+        self.app.home_view.grid_rowconfigure(1, weight=1)  # Content row
+        self.app.home_view.grid_rowconfigure(2, weight=0)  # Pagination row
         
         self.create_header() # FUNC
 
@@ -138,17 +148,36 @@ class HomeView:
 
         self.apply_filter()
 
+
+
+
+
     def show_empty_state(self):
+        for widget in self.app.home_view.winfo_children():
+            widget.destroy()
+
+       
+
+        # Use the same grid configuration as when there are tasks
         self.app.home_view.grid_columnconfigure(0, weight=1)
-        self.app.home_view.grid_rowconfigure(0, weight=1)
+        self.app.home_view.grid_rowconfigure(0, weight=1)  # Header row
+        self.app.home_view.grid_rowconfigure(1, weight=1)  # Content row
+        self.app.home_view.grid_rowconfigure(2, weight=1)  # Pagination row (empty but consistent)
         
-        self.empty_frame = CTkFrame(self.app.home_view, fg_color="transparent")
-        self.empty_frame.grid(row=0, column=0, sticky="nsew")
+        # Create header even when empty to maintain layout consistency
+        
+        
+        # Create empty state in scrollable frame to match structure
+        self.scrollable_frame = CTkFrame(self.app.home_view, fg_color="transparent")
+        self.scrollable_frame.grid(row=1, column=0, sticky="nsew")
+        self.scrollable_frame.grid_columnconfigure(0, weight=1)
+        self.scrollable_frame.grid_rowconfigure(0, weight=1)
+        
+        self.empty_frame = CTkFrame(self.scrollable_frame, fg_color="transparent")
+        self.empty_frame.grid(row=0, column=0, sticky="nsew", pady=50)
         self.empty_frame.grid_columnconfigure(0, weight=1)
         self.empty_frame.grid_rowconfigure(0, weight=1)
         self.empty_frame.grid_rowconfigure(4, weight=1)
-
-
 
         empty_icon = CTkLabel(self.empty_frame, text="📝", font=("Arial", 48))
         empty_icon.grid(row=1, column=0, sticky="ew")
@@ -161,8 +190,8 @@ class HomeView:
     
 
     def create_header(self):
-        header_frame = CTkFrame(self.app.home_view, fg_color="transparent", height=80)
-        header_frame.grid(row=0, column=0, sticky="ew", padx=(30, 30), pady=(20,0))
+        header_frame = CTkFrame(self.app.home_view, fg_color="transparent", height=130)
+        header_frame.grid(row=0, column=0, sticky="ew", padx=(20, 20), pady=(20,10))
         header_frame.grid_propagate(False)
         header_frame.grid_columnconfigure(0, weight=1)
         header_frame.grid_columnconfigure(1, weight=0)
@@ -181,14 +210,28 @@ class HomeView:
         filter_label = CTkLabel(filter_frame, text="Filters:", font=("Poppins", 12, "bold"))
         filter_label.grid(row=0, column=0, padx=20, pady=15)
 
-        self.filter_today = CTkButton(filter_frame, text=f"Today", font=("Poppins", 12, "bold"), command=lambda: self.set_filter("Today"), width=50)
+
+        self.filter_today = CTkButton(filter_frame, text=f"Today  {self.tasks_today}", font=("Poppins", 12, "bold"), command=lambda: self.set_filter("Today"), width=50)
         self.filter_today.grid(row=0, column=1,padx=10, pady=15)
 
         self.filter_week = CTkButton(filter_frame, text="This Week", font=("Poppins", 12, "bold"), command=lambda: self.set_filter("This Week"), width=50)
         self.filter_week.grid(row=0, column=2, padx=10, pady=15)
 
+        self.filter_all_tasks = CTkButton(filter_frame, text="All Tasks", font=("Poppins", 12, "bold"), command=lambda: self.set_filter("All Tasks"), width=50)
+        self.filter_all_tasks.grid(row=0, column=3,padx=10, pady=15)
+
         self.filter_overdue = CTkButton(filter_frame, text="Overdue", font=("Poppins", 12, "bold"), command=lambda: self.set_filter("Overdue"), width=50)
-        self.filter_overdue.grid(row=0, column=3,padx=10, pady=15)
+        self.filter_overdue.grid(row=0, column=4,padx=10, pady=15)
+
+        sub_header_frame = CTkFrame(header_frame, fg_color="transparent")
+        sub_header_frame.grid(row=1, column=0, sticky="ew", pady=(10, 0))
+
+        search_label = CTkLabel(sub_header_frame, text="Search Task:", font=("Poppins", 14))
+        search_label.grid(row=0, column=0, sticky="w", padx=(0,30))
+        self.search_entry = CTkEntry(sub_header_frame, placeholder_text="...", width=300, font=("Poppins", 12))
+        self.search_entry.grid(row=0, column=1, sticky="ew")
+
+        self.search_entry.bind("<KeyRelease>", lambda e: self.is_query(e))
 
         
 
@@ -198,11 +241,13 @@ class HomeView:
 
     def set_filter(self, filter_name):
         self.current_filter = filter_name
+        self.current_page = 1
 
         filters = {
             "Today": self.filter_today,
             "This Week": self.filter_week,
-            "Overdue": self.filter_overdue
+            "Overdue": self.filter_overdue,
+            "All Tasks": self.filter_all_tasks
         }
 
         for name, button in filters.items():
@@ -222,7 +267,7 @@ class HomeView:
 
 
 
-    def apply_filter(self):
+    def apply_filter(self, query_task=None):
         if not hasattr(self, 'scrollable_frame') or not self.scrollable_frame.winfo_exists():
             return
         try:
@@ -234,7 +279,11 @@ class HomeView:
         if hasattr(self, "pagination_frame") and self.pagination_frame.winfo_exists():
             self.pagination_frame.destroy()
 
-        filtered_tasks = self.filter_tasks(self.all_tasks, self.current_filter)
+        if query_task:
+            filtered_tasks = self.filter_tasks(query_task, self.current_filter)
+        else:
+             filtered_tasks = self.filter_tasks(self.all_tasks, self.current_filter)
+
 
         if not filtered_tasks:
             self.show_no_tasks_message()
@@ -267,6 +316,9 @@ class HomeView:
         elif filter_type == "Overdue":
             return [task for task in tasks if self.get_task_overdue(task["task"]) < overdue_today]
 
+        elif filter_type == "All Tasks":
+            return self.all_tasks
+
         elif filter_type == "This Week":
             week_start = today - timedelta(days=today.weekday())
             week_end = week_start + timedelta(days=6)
@@ -294,17 +346,19 @@ class HomeView:
 
     def show_no_tasks_message(self):
         no_tasks_frame = CTkFrame(self.scrollable_frame, fg_color="transparent")
-        no_tasks_frame.grid(row=0, column=0, sticky="nsew" ,pady=50)
+        no_tasks_frame.grid(row=0, column=0, sticky="nsew", pady=50)
         no_tasks_frame.grid_columnconfigure(0, weight=1)
+        no_tasks_frame.grid_rowconfigure(0, weight=1)
+        no_tasks_frame.grid_rowconfigure(3, weight=1)
         
         no_tasks_icon = CTkLabel(no_tasks_frame, text="🔍", font=("Arial", 36))
-        no_tasks_icon.grid(row=0, column=0, sticky="nsew", pady=(0,15))
+        no_tasks_icon.grid(row=1, column=0, sticky="", pady=(0,15))
 
         no_tasks_title = CTkLabel(no_tasks_frame, text=f"No tasks for {self.current_filter.lower()}", font=("Poppins", 16, "bold"))
-        no_tasks_title.grid(row=1, column=0, sticky="nsew", pady=(0,8))
+        no_tasks_title.grid(row=2, column=0, sticky="", pady=(0,8))
 
         no_tasks_subtitle = CTkLabel(no_tasks_frame, text="Try selecting a different filter.", font=("Poppins", 12))
-        no_tasks_subtitle.grid(row=2, column=0, sticky="nsew")
+        no_tasks_subtitle.grid(row=3, column=0, sticky="")
 
 
     
@@ -427,9 +481,9 @@ class HomeView:
 
         page_numbers = self.get_page_num(max_page)
 
-        for page in page_numbers:
+        for i, page in enumerate(page_numbers, 1):
             page_btn = CTkButton(self.buttons_frame, text=str(page), width=30, fg_color="#4a90e2" if page == self.current_page else "#2a2a2a", command=lambda p=page: self.go_to_page(p))
-            page_btn.grid(row=0, column=page, padx=5, pady=3)
+            page_btn.grid(row=0, column=i, padx=5, pady=3)
 
         self.next_btn = CTkButton(self.buttons_frame, text="Next", command=self.go_to_next, state="disabled" if self.current_page == max_page else "normal")
         self.next_btn.grid(row=0, column=6, sticky="w", padx=10)
@@ -457,3 +511,16 @@ class HomeView:
             start_page = max(1, end_page - max_visible + 1)
 
         return list(range(start_page, end_page + 1))
+
+
+    def is_query(self, event=None):
+        query = self.search_entry.get()
+        print(query)
+
+        if len(query) >= 1:
+             tasks = [task for task in self.all_tasks if query.lower() in task["task"]["title"].lower()]     
+             self.apply_filter(tasks)
+        else:
+            self.apply_filter(self.all_tasks)
+        
+       

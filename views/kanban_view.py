@@ -96,7 +96,7 @@ class KanbanView:
         
         self.add_genre = CTkFrame(self.app.right_sidebar, fg_color="transparent")
         self.add_genre.pack(fill="x", pady=10, padx=5)
-        CTkButton(self.add_genre, text="+  Add Genre", fg_color="transparent", command=lambda: open_add_genre(self.app), font=("Arial", 14, "bold")).pack(fill='x')
+        CTkButton(self.add_genre, text="+  Add Category", fg_color="transparent", command=lambda: open_add_genre(self.app), font=("Arial", 14, "bold")).pack(fill='x')
         
         if not self.app.kanban_data:
             CTkLabel(self.app.right_sidebar, text_color="#727272", text="No genres yet", font=("Poppins", 14)).pack(fill="x", pady=10)
