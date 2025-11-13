@@ -4,7 +4,7 @@ from PIL import Image
 from views.home_view import HomeView
 from views.kanban_view import KanbanView
 from views.pomodoro_view import PomodoroView
-from controllers.genre_controller import open_edit_genre, delete_genre_final
+from controllers.category_controller import open_edit_category, delete_category_final
 from controllers.sort_controller import sort_kanban
 from controllers.view_controller import show_pomodoro, show_kanban, show_home
 from services.base_service import load_data
@@ -36,14 +36,14 @@ class Todo(CTk):
         if not self.kanban_data:
             self.active_section = None
             self.active_data = {"emoji": "📝", "title": "No Data Available"}
-            self.changetofirst = None
+            self.default_category_id = None
         else:
-            kanban_keys = list(self.kanban_data.keys())
-            first_genre_id = kanban_keys[0]
-            self.changetofirst = kanban_keys[0]
-            first_genre_data = self.kanban_data[first_genre_id]
-            self.active_section = first_genre_id
-            self.active_data = first_genre_data
+            category_ids = list(self.kanban_data.keys())
+            first_category_id = category_ids[0]
+            self.default_category_id = first_category_id
+            first_category_data = self.kanban_data[first_category_id]
+            self.active_section = first_category_id
+            self.active_data = first_category_data
 
     def create_header(self):
         self.header = CTkFrame(self, fg_color="transparent", height=150)
@@ -254,11 +254,11 @@ class Todo(CTk):
         if self.kanban_data:
             self.delete_image = CTkLabel(self.title_emoji_frame, image=self.delete_logo, text="", cursor="hand")
             self.delete_image.grid(row=0, column=3, padx=(10,0))
-            self.delete_image.bind("<Button-1>", lambda e: delete_genre_final(self, self.active_section))
+            self.delete_image.bind("<Button-1>", lambda e: delete_category_final(self, self.active_section))
 
             self.edit_image = CTkLabel(self.title_emoji_frame, image=self.edit_logo, text="", cursor="hand")
             self.edit_image.grid(row=0, column=2, padx=(10,0))
-            self.edit_image.bind("<Button-1>", lambda e: open_edit_genre(self, self.active_section, self.kanban_data[self.active_section].get("emoji", ""), self.kanban_data[self.active_section].get("title", "")))
+            self.edit_image.bind("<Button-1>", lambda e: open_edit_category(self, self.active_section, self.kanban_data[self.active_section].get("emoji", ""), self.kanban_data[self.active_section].get("title", "")))
 
 if __name__ == "__main__":
     app = Todo()

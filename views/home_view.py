@@ -223,13 +223,15 @@ class HomeView:
         self.filter_overdue = CTkButton(filter_frame, text="Overdue", font=("Poppins", 12, "bold"), command=lambda: self.set_filter("Overdue"), width=50)
         self.filter_overdue.grid(row=0, column=4,padx=10, pady=15)
 
-        sub_header_frame = CTkFrame(header_frame, fg_color="transparent")
-        sub_header_frame.grid(row=1, column=0, sticky="ew", pady=(10, 0))
+        self.sub_header_frame = CTkFrame(header_frame, fg_color="transparent")
+        self.sub_header_frame.grid(row=1, column=0, sticky="ew", pady=(10, 0))
 
-        search_label = CTkLabel(sub_header_frame, text="Search Task:", font=("Poppins", 14))
+        search_label = CTkLabel(self.sub_header_frame, text="Search Task:", font=("Poppins", 14))
         search_label.grid(row=0, column=0, sticky="w", padx=(0,30))
-        self.search_entry = CTkEntry(sub_header_frame, placeholder_text="...", width=300, font=("Poppins", 12))
+        self.search_entry = CTkEntry(self.sub_header_frame, placeholder_text="...", width=300, font=("Poppins", 12))
         self.search_entry.grid(row=0, column=1, sticky="ew")
+
+        self.sub_header_frame.grid_remove()
 
         self.search_entry.bind("<KeyRelease>", lambda e: self.is_query(e))
 
@@ -242,6 +244,7 @@ class HomeView:
     def set_filter(self, filter_name):
         self.current_filter = filter_name
         self.current_page = 1
+        self.search_entry.delete(0, "end")
 
         filters = {
             "Today": self.filter_today,
@@ -304,6 +307,10 @@ class HomeView:
 
         if total_pages > 1:
             self.show_pagination(total_pages, total_tasks)
+        
+        if total_tasks >= 2:
+            self.sub_header_frame.grid()
+
 
     
     def filter_tasks(self, tasks, filter_type):
@@ -317,7 +324,7 @@ class HomeView:
             return [task for task in tasks if self.get_task_overdue(task["task"]) < overdue_today]
 
         elif filter_type == "All Tasks":
-            return self.all_tasks
+            return tasks
 
         elif filter_type == "This Week":
             week_start = today - timedelta(days=today.weekday())

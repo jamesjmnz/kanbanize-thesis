@@ -1,27 +1,27 @@
 from customtkinter import *
 from services.base_service import load_data, load_emoji
-from services.genre_service import edit_genre
+from services.category_service import edit_category
 from CTkMessagebox import CTkMessagebox
 from utils.center_modal import center_modal
 
-class EditGenreModal(CTkToplevel):
-    def __init__(self, master, genre_id, emoji, genre, refresh_header, on_add):
+class EditCategoryModal(CTkToplevel):
+    def __init__(self, master, category_id, emoji, category_title, refresh_header, on_add):
         super().__init__(master)
         self.transient(master)
         self.grab_set()
-        self.title(f"Edit genre for {genre}")
+        self.title(f"Edit category for {category_title}")
         center_modal(self, 400, 350)
         self.resizable(False, False)
-        self.genre_id = genre_id
+        self.category_id = category_id
         self.emoji = emoji
-        self.genre = genre
+        self.category_title = category_title
         self.refresh_header = refresh_header
         self.on_add = on_add
         self.max_emoji = 1
         self.max_title = 50
         self.grid_columnconfigure(0, weight=1)
 
-        CTkLabel(self, text="Edit Genre", font=("Poppins", 18)).grid(row=0, column=0, sticky="ew", padx=20, pady=10)
+        CTkLabel(self, text="Edit Category", font=("Poppins", 18)).grid(row=0, column=0, sticky="ew", padx=20, pady=10)
 
         self.emoji_frame = CTkFrame(self, fg_color="transparent")
         self.emoji_frame.grid(row=1, column=0, sticky="ew", padx=20, pady=10)
@@ -41,10 +41,10 @@ class EditGenreModal(CTkToplevel):
         self.title_label = CTkLabel(self.title_frame, text="Enter title:", font=("Poppins", 14))
         self.title_label.grid(row=0, column=0, sticky="w")
         self.title_entry = CTkEntry(self.title_frame, placeholder_text="Enter title: ")
-        self.title_entry.insert(0, genre)
+        self.title_entry.insert(0, category_title)
         self.title_entry.grid(row=1, column=0, sticky="ew")
         self.title_entry.bind("<KeyRelease>", self.update_title_counter)
-        self.title_counter = CTkLabel(self.title_frame, text=f"{len(genre)}/{self.max_title}")
+        self.title_counter = CTkLabel(self.title_frame, text=f"{len(category_title)}/{self.max_title}")
         self.title_counter.grid(row=2, column=0, sticky="w")
 
         CTkButton(self, text="Save changes", command=self.save).grid(row=3, column=0, padx=20, pady=10, sticky="ew")
@@ -76,7 +76,13 @@ class EditGenreModal(CTkToplevel):
         if not title:
             missing.append("Title")
         if missing:
-            msg = CTkMessagebox(title="Missing Input", message=f"Please fill in the following field(s): {", ".join(missing)}", icon="warning", option_1="OK", button_color=("#2a2a2a"))
+            msg = CTkMessagebox(
+                title="Missing Input",
+                message=f"Please fill in the following field(s): {', '.join(missing)}",
+                icon="warning",
+                option_1="OK",
+                button_color=("#2a2a2a"),
+            )
             msg.get()
             self.focus_force()
             return
@@ -86,7 +92,7 @@ class EditGenreModal(CTkToplevel):
             self.focus_force()
             return
             
-        edit_genre(self.genre_id, emoji, title)
+        edit_category(self.category_id, emoji, title)
         self.destroy()
         self.refresh_header()
         self.on_add()

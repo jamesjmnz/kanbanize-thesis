@@ -6,16 +6,16 @@ from utils.center_modal import center_modal
 from controllers.view_controller import refresh_header
 
 class AddTaskModal(CTkToplevel):
-    def __init__(self, master, section: str, category: str, on_add, render_count):
+    def __init__(self, master, category_id: str, status: str, on_add, render_count):
         super().__init__(master)
         self.transient(master)
         self.app = master
         self.grab_set()
-        self.title(f"Add task in {category}")
+        self.title(f"Add task in {status}")
         center_modal(self, 480, 520)
         self.resizable(False, False)
-        self.section = section
-        self.category = category
+        self.category_id = category_id
+        self.status = status
         self.on_add = on_add
         self.render_count = render_count
         self.grid_columnconfigure(0, weight=2)
@@ -108,14 +108,18 @@ class AddTaskModal(CTkToplevel):
 
         if not title:
             missing.append("Title")
-            print(date)
         if not date:
             missing.append("Date")
 
         
 
         if missing:
-            msg = CTkMessagebox(title="Missing input", message=f"Please fill in the following field(s): {", ".join(missing)}", icon="warning", option_1="OK")
+            msg = CTkMessagebox(
+                title="Missing input",
+                message=f"Please fill in the following field(s): {', '.join(missing)}",
+                icon="warning",
+                option_1="OK",
+            )
             msg.get()
             self.focus_force()
 
@@ -125,7 +129,7 @@ class AddTaskModal(CTkToplevel):
 
            
 
-        create_task(self.section, self.category, title, note, priority, date)
+        create_task(self.category_id, self.status, title, note, priority, date)
         self.on_add()
         self.render_count()
         self.destroy()

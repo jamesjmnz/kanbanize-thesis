@@ -38,23 +38,23 @@ kanbanize/
 │   ├── kanban_logo.png
 │   └── pomodoro_logo.png
 ├── controllers/               # Event handlers and orchestration
-│   ├── genre_controller.py    # Add/Edit/Delete genres (boards)
+│   ├── category_controller.py # Add/Edit/Delete categories (boards)
 │   ├── sort_controller.py     # Sort interactions from header
 │   ├── task_controller.py     # Add/Edit/Delete/Move tasks
 │   └── view_controller.py     # View switching and active state
 ├── modals/                    # All pop-up dialogs
-│   ├── add_genre_modal.py
+│   ├── add_category_modal.py
 │   ├── add_kanban_modal.py
 │   ├── add_task_modal.py
 │   ├── calendar_modal.py      # Date & time picker
-│   ├── edit_genre_modal.py
+│   ├── edit_category_modal.py
 │   ├── edit_task_modal.py
 │   └── info_modal.py
 ├── services/                  # Data access and persistence
 │   ├── base_service.py        # load_data/save_data helpers
 │   ├── data.json              # Application data (generated/edited at runtime)
-│   ├── emojis.json            # Emoji catalog for genres
-│   ├── genre_service.py       # CRUD for genres
+│   ├── emojis.json            # Emoji catalog for categories
+│   ├── category_service.py    # CRUD for categories
 │   └── task_service.py        # CRUD for tasks and movement
 ├── utils/
 │   ├── center_modal.py        # Utility to center pop-ups
@@ -81,11 +81,11 @@ kanbanize/
   - Provides a context menu for Move, Edit, Delete
 - User interactions call functions in `controllers/` to keep UI code lean:
   - `task_controller.py` → open add/edit modals, delete, move, erase-all
-  - `view_controller.py` → switch active view/genre
+  - `view_controller.py` → switch active view/category
   - `sort_controller.py` → apply sort order to the Kanban view
 - Data is persisted through `services/`:
   - `base_service.py` → `load_data()` / `save_data()` wrap JSON access
-  - `genre_service.py` and `task_service.py` update `services/data.json`
+  - `category_service.py` and `task_service.py` update `services/data.json`
 - Modals in `modals/` encapsulate UI for editing or creating entities, including a `calendar_modal.py` for selecting due date/time.
 
 Sorting is implemented entirely on the view layer (`KanbanView.sort_by_priority`/`sort_by_date`) before rendering each column.
@@ -117,15 +117,15 @@ pip install customtkinter CTkMessagebox tkcalendar pillow desktop-notifier plyer
 python main.py
 ```
 
-Note: The app writes to `services/data.json`. This file is created/updated automatically as you add/modify tasks and genres.
+Note: The app writes to `services/data.json`. This file is created/updated automatically as you add/modify tasks and categories.
 
 ---
 
 ## Usage
 
 - Open the app; the left sidebar lets you switch between Home, Kanban, and Pomodoro.
-- Use the right sidebar to add a new Genre (board). Each genre has emoji + title.
-- Inside a genre’s Kanban:
+- Use the right sidebar to add a new Category (board). Each category has emoji + title.
+- Inside a category’s Kanban:
   - Click “+ Add Task” on a column footer to create a task
   - Click the task’s ⋮ to open actions: Move, Edit, Delete
   - Sorting controls live in the header (Default, Date ↑/↓, Priority ↑/↓)
@@ -152,7 +152,7 @@ Restart the app after changes to ensure the theme reloads correctly.
 
 ```json
 {
-  "<genreId>": {
+  "<categoryId>": {
     "emoji": "📝",
     "title": "Personal",
     "Backlog": [ { "id": 1, "title": "...", "note": "...", "priority": "low|medium|high", "due_date": "Jan 01, 2025 - 09:00 AM" } ],
@@ -171,7 +171,7 @@ IDs are integers unique within a column set. Services handle all read/write oper
 ## Keyboard/Mouse Tips
 
 - Click the left sidebar icons/text to switch views
-- Click a genre tile on the right sidebar to activate it
+- Click a category tile on the right sidebar to activate it
 - Click the task card’s ⋮ to open its context menu
 - Modals are centered automatically
 

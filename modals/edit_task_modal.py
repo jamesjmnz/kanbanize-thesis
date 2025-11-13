@@ -4,7 +4,7 @@ from CTkMessagebox import CTkMessagebox
 from modals.calendar_modal import DateTimePickerModal
 from utils.center_modal import center_modal
 class EditTaskModal(CTkToplevel):
-    def __init__(self, master, task_id, title, note, priority, due_date, section, category, on_add ):
+    def __init__(self, master, task_id, title, note, priority, due_date, category_id, status, on_add):
         super().__init__(master)
 
         self.title(f"Edit task for {title}")
@@ -14,8 +14,8 @@ class EditTaskModal(CTkToplevel):
         self.title = title
         self.note = note
         self.priority = priority
-        self.section = section
-        self.category = category
+        self.category_id = category_id
+        self.status = status
         self.on_add = on_add
         self.grid_columnconfigure(0, weight=2)
         self.max_title = 50
@@ -40,7 +40,7 @@ class EditTaskModal(CTkToplevel):
         self.note_frame = CTkFrame(self, fg_color="transparent")
         self.note_frame.grid(row=2, column=0, padx=20, pady=10, sticky="ew")
         self.note_frame.grid_columnconfigure(0, weight=1)
-        self.note_label = CTkLabel(self.note_frame, text='Edit Label:')
+        self.note_label = CTkLabel(self.note_frame, text="Edit Note:")
         self.note_label.grid(row=0, column=0, sticky="w")
         self.note_entry = CTkTextbox(self.note_frame, height=100)
         self.note_entry.insert("1.0", note)
@@ -118,13 +118,17 @@ class EditTaskModal(CTkToplevel):
             missing.append("Date")
 
         if missing:
-            msg = CTkMessagebox(title="Missing input", message=f"Please fill in the following field(s): {", ".join(missing)}", icon="warning", option_1="OK", button_color="#2a2a2a")
+            msg = CTkMessagebox(
+                title="Missing input",
+                message="Please fill in the following field(s): " + ", ".join(missing),
+                icon="warning",
+                option_1="OK",
+                button_color="#2a2a2a",
+            )
             msg.get()
             self.focus_force()
             return
 
-        
-
-        update_task(self.task_id, title, note, priority, due_date, self.section, self.category)
+        update_task(self.task_id, title, note, priority, due_date, self.category_id, self.status)
         self.on_add()
         self.destroy()

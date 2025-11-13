@@ -6,21 +6,21 @@ def refresh_header(app):
     app.emoji_label.configure(text=current.get("emoji"))
     app.title_label.configure(text=current.get("title"))
 
-def set_active(app, genre_id):
-    if app.active_section == genre_id:
+def set_active(app, category_id):
+    if app.active_section == category_id:
         return
-    app.active_section = genre_id
+    app.active_section = category_id
     search_entry = app.search_entry.get()
     refresh_header(app)
-    app.kanban_manager.load_kanban(genre_id, app.sort_active, app.sort_prio_active, search_entry)
+    app.kanban_manager.load_kanban(category_id, app.sort_active, app.sort_prio_active, search_entry)
     app.kanban_manager.build_sidebar()
 
-def set_active_creator(app, genre_id):
-    if app.master.active_section == genre_id:
+def set_active_creator(app, category_id):
+    if app.master.active_section == category_id:
         return
-    app.master.active_section = genre_id
+    app.master.active_section = category_id
     refresh_header(app.master)
-    app.master.kanban_manager.load_kanban(genre_id)
+    app.master.kanban_manager.load_kanban(category_id)
     app.master.kanban_manager.build_sidebar()
     app.master.update_header_buttons()
     app.master.create_header_buttons()

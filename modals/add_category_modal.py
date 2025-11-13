@@ -1,10 +1,10 @@
 from customtkinter import *
-from services.genre_service import add_genre
+from services.category_service import add_category
 from services.base_service import load_data, load_emoji
 from CTkMessagebox import CTkMessagebox
 from utils.center_modal import center_modal
 import uuid
-class AddGenre(CTkToplevel):
+class AddCategoryModal(CTkToplevel):
     def __init__(self, master, set_active_creator):
         super().__init__(master)
         self.transient(master)
@@ -102,8 +102,8 @@ class AddGenre(CTkToplevel):
             self.focus_force()
             return
 
-        for genre_id, genre_data in data.items():
-            if genre_data.get("title") == title:
+        for category_id, category_data in data.items():
+            if category_data.get("title") == title:
                msg = CTkMessagebox(title="Existing Title", message=f"The title '{title}' already exists.", icon="warning", option_1="Continue", button_color="#2a2a2a")
                msg.get()
                self.focus_force()
@@ -112,7 +112,6 @@ class AddGenre(CTkToplevel):
 
         
         
-        print(id)
-        add_genre(id, title, emoji)
+        add_category(id, title, emoji)
         self.set_active_creator(self, str(id))
         self.destroy()

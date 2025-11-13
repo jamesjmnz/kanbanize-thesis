@@ -56,7 +56,7 @@ class InfoModal(CTkToplevel):
         usage_label = CTkLabel(content_frame, text="🚀 How to Use", font=("Poppins", 18, "bold"))
         usage_label.grid(row=2, column=0, sticky="w", padx=20, pady=(20, 10))
 
-        usage_text = """1. Create a new project genre using the + button
+        usage_text = """1. Create a new project category using the + button
 2. Add tasks to your Kanban board
 3. Organize tasks by dragging between columns
 4. Use Pomodoro timer for focused work sessions
