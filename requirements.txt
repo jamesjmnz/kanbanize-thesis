@@ -1,0 +1,13 @@
+babel==2.17.0
+bidict==0.23.1
+CTkMessagebox==2.7
+customtkinter==5.2.2
+darkdetect==0.8.0
+desktop-notifier==6.2.0
+packaging==25.0
+pillow==12.0.0
+playsound3==3.2.8
+plyer==2.1.0
+rubicon-objc==0.5.2
+tkcalendar==1.6.1
+typing_extensions==4.15.0
