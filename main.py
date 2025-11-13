@@ -10,6 +10,7 @@ from controllers.view_controller import show_pomodoro, show_kanban, show_home
 from services.base_service import load_data
 from modals.info_modal import InfoModal
 
+
 class Todo(CTk):
     def __init__(self):
         super().__init__()

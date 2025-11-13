@@ -1,5 +1,15 @@
-n1 = 46 // 10
-n2 = n1 * 10
-n3 = 46 - n2
-n4 = n2 +n3
-print(n4)
+import asyncio
+from desktop_notifier import DesktopNotifier, DEFAULT_SOUND, Sound
+
+async def test():
+    notifier = DesktopNotifier()
+    await notifier.send(
+        title="Test Notification",
+        message="If you see this, working!",
+        sound=Sound(name="alarm.wav")
+    )
+
+asyncio.run(test())
+
+
+print

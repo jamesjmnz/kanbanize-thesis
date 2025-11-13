@@ -1,9 +1,8 @@
 from customtkinter import *
-import time
-import threading
 import asyncio
-from desktop_notifier import DesktopNotifier, Sound
-from playsound3 import playsound
+import os
+import threading
+from desktop_notifier import DEFAULT_SOUND, DesktopNotifier, Sound
 
 
 class PomodoroView:
@@ -22,7 +21,11 @@ class PomodoroView:
         self.current_cycle = 0
         self.modes = ["Work", "Short Break", "Long Break"]
         self.funcs = ["Start", "Pause", "Reset"]
+        
         self.notifier = DesktopNotifier()
+
+
+        self.timer_job = None  # Store the scheduled timer callback ID
         self.build()
 
     # called by controller (show_pomodoro)
@@ -83,11 +86,35 @@ class PomodoroView:
       
     # -------------------- TIMER LOGIC --------------------
     def send_notification(self, title, message):
-        try:
-           asyncio.run(self.notifier.send(title=title, message=message, sound=Sound("alarm.mp3")))
-           threading.Thread(target= lambda: playsound("alarm.mp3")).start()
-        except:
-            pass
+        """Send desktop notification with sound"""
+        async def send_async():
+            await self.notifier.send(
+                title=title,
+                message=message,
+                sound=Sound(name="alarm.wav")  # Same as your working test
+            )
+        
+        def send_notif():
+            try:
+                # Create new event loop in thread
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                loop.run_until_complete(send_async())
+                loop.close()
+                print(f"✓ Notification sent: {title}")
+            except Exception as e:
+                print(f"✗ Notification error: {e}")
+                import traceback
+                traceback.print_exc()
+        
+        # Run notification in separate thread to avoid blocking
+        threading.Thread(target=send_notif, daemon=True).start()
+
+
+
+
+
+
 
     
     def format_time(self, seconds):
@@ -95,38 +122,47 @@ class PomodoroView:
         secs = seconds % 60
         return f"{mins:02d}:{secs:02d}"
 
-    def update_timer(self):
-        while self.is_running and self.active_time > 0:
-            time.sleep(0.1)
-            if not self.is_running:
-                return
+    def tick(self):
+        """Timer tick - decrement and update display"""
+        if not self.is_running:
+            return
+        
+        if self.active_time > 0:
             self.active_time -= 1
-            self.timer_label.configure(text=self.format_time(self.active_time))
-            self.app.timer_label.configure(text=self.format_time(self.active_time))
-            self.app.pomodoro_label2.configure(text=self.format_time(self.active_time))
+            time_str = self.format_time(self.active_time)
+            self.timer_label.configure(text=time_str)
+            self.app.timer_label.configure(text=time_str)
+            self.app.pomodoro_label2.configure(text=time_str)
+            self.timer_job = self.parent.after(1000, self.tick)
+        else:
+            self.finish_timer()
 
-        if self.is_running and self.active_time == 0:
-            self.is_running = False
-            self.mode_label.configure(text=f"{self.active_mode} Finished!")
-            self.enable_mode_buttons()
-            
-            if self.active_mode == "Work":
-                self.send_notification("Work Session Complete!", "Great job! Time for a break.")
-            elif self.active_mode == "Short Break":
-                self.send_notification("Short Break Over!", "Lets get back to work!")
-            elif self.active_mode == "Long Break":
-                self.send_notification("Long Break Complete!", "You're refreshed and ready to work!")
-            
-            self.session_done()
-            self.app.timer_frame.configure(fg_color="transparent")
-            self.app.timer_label.configure(text="")
-            self.app.pomodoro_frame2.configure(fg_color="transparent")
-            self.app.pomodoro_label2.configure(text="")
-            
-
+    def finish_timer(self):
+        """Handle timer completion"""
+        self.is_running = False
+        self.timer_job = None
+        self.mode_label.configure(text=f"{self.active_mode} Finished!")
+        self.enable_mode_buttons()
+        
+        if self.active_mode == "Work":
+            self.send_notification("Work Session Complete!", "Great job! Time for a break.")
+        elif self.active_mode == "Short Break":
+            self.send_notification("Short Break Over!", "Lets get back to work!")
+        elif self.active_mode == "Long Break":
+            self.send_notification("Long Break Complete!", "You're refreshed and ready to work!")
+        
+        self.session_done()
+        self.app.timer_frame.configure(fg_color="transparent")
+        self.app.timer_label.configure(text="")
+        self.app.pomodoro_frame2.configure(fg_color="transparent")
+        self.app.pomodoro_label2.configure(text="")
 
     def set_mode(self, mode):
         self.is_running = False
+        # Cancel any running timer callback
+        if self.timer_job is not None:
+            self.parent.after_cancel(self.timer_job)
+            self.timer_job = None
         self.active_mode = mode
         if mode == "Work":
             self.active_time = self.work_time * 60
@@ -150,11 +186,8 @@ class PomodoroView:
             self.mode_label.configure(text=f"Mode: {self.active_mode} (Running)")
             self.app.timer_frame.configure(fg_color=self.active_color)
             self.app.pomodoro_frame2.configure(fg_color=self.active_color)
-            
-
             self.disable_mode_buttons()
-            self.thread = threading.Thread(target=self.update_timer, daemon=True)
-            self.thread.start()
+            self.tick()
 
            
 
@@ -162,12 +195,19 @@ class PomodoroView:
         if not self.is_running:
             return
         self.is_running = False
+        # Cancel the scheduled timer callback
+        if self.timer_job is not None:
+            self.parent.after_cancel(self.timer_job)
+            self.timer_job = None
         self.mode_label.configure(text=f"Mode: {self.active_mode} (Paused)")
         self.disable_mode_specific()
        
 
     def reset_timer(self):
         self.is_running = False
+        if self.timer_job is not None:
+            self.parent.after_cancel(self.timer_job)
+            self.timer_job = None
         self.mode_label.configure(text=f"Mode: {self.active_mode}")
         if self.active_mode == "Work":
             self.active_time = self.work_time * 60
