@@ -88,7 +88,6 @@ class HomeView:
         self.current_page = 1
         self.tasks_per_page = 10
         self.tasks_today = 0
-        self.all_tasks = []
 
     def load_home(self):
         kanban_data = load_data()
@@ -97,6 +96,8 @@ class HomeView:
             self.show_empty_state()
             return
         
+        # Clear all_tasks to prevent duplicates when switching tabs
+        self.all_tasks = []
        
         for genre_id, genre_data in kanban_data.items():
             genre_title = genre_data.get("title", "")
@@ -228,7 +229,7 @@ class HomeView:
 
         search_label = CTkLabel(self.sub_header_frame, text="Search Task:", font=("Poppins", 14))
         search_label.grid(row=0, column=0, sticky="w", padx=(0,30))
-        self.search_entry = CTkEntry(self.sub_header_frame, placeholder_text="...", width=300, font=("Poppins", 12))
+        self.search_entry = CTkEntry(self.sub_header_frame, placeholder_text="What are you looking for?", width=300 )
         self.search_entry.grid(row=0, column=1, sticky="ew")
 
         self.sub_header_frame.grid_remove()
@@ -244,7 +245,9 @@ class HomeView:
     def set_filter(self, filter_name):
         self.current_filter = filter_name
         self.current_page = 1
-        self.search_entry.delete(0, "end")
+        # Only delete if there's actual text (not placeholder)
+        if self.search_entry.get():
+            self.search_entry.delete(0, "end")
 
         filters = {
             "Today": self.filter_today,
@@ -310,6 +313,8 @@ class HomeView:
         
         if total_tasks >= 2:
             self.sub_header_frame.grid()
+        else:
+            self.sub_header_frame.grid_remove()
 
 
     
@@ -324,7 +329,7 @@ class HomeView:
             return [task for task in tasks if self.get_task_overdue(task["task"]) < overdue_today]
 
         elif filter_type == "All Tasks":
-            return tasks
+            return [task for task in tasks if self.get_task_overdue(task["task"]) > overdue_today]
 
         elif filter_type == "This Week":
             week_start = today - timedelta(days=today.weekday())
@@ -453,7 +458,7 @@ class HomeView:
         today = datetime.now().date()
         tomorrow = today + timedelta(days=1)
 
-        if date_obj.date() == today and date_obj >= today_time:
+        if date_obj.date() == today and date_obj.now() >= today_time:
             return "Today"
         elif date_obj.date() == tomorrow:
             return "Tomorrow"

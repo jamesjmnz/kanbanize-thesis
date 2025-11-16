@@ -115,7 +115,7 @@ class Todo(CTk):
         self.search_frame.grid(row=0, column=2, sticky="w", padx=(0,50))
         search_label = CTkLabel(self.search_frame, text="Search Task:", font=("Poppins", 16))
         search_label.grid(row=0, column=0, sticky="w", padx=(0,10 ))
-        self.search_entry = CTkEntry(self.search_frame, placeholder_text="Search...", width=200)
+        self.search_entry = CTkEntry(self.search_frame, placeholder_text="What are you looking for?", width=200)
         self.search_entry.grid(row=0, column=1, sticky="w")
 
         self.search_entry.bind("<KeyRelease>", lambda e: sort_kanban(self, self.active_section))
