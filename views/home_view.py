@@ -87,7 +87,7 @@ class HomeView:
         self.current_filter = "Today"
         self.current_page = 1
         self.tasks_per_page = 10
-        self.tasks_today = 0
+      
 
     def load_home(self):
         kanban_data = load_data()
@@ -126,7 +126,8 @@ class HomeView:
 
         
         self.all_tasks.sort(key=lambda task_info: self.get_task_overdue(task_info["task"]))
-        self.tasks_today = len([task for task in self.all_tasks if self.get_task_date(task["task"]) == datetime.now().date() and self.get_task_overdue(task["task"]) > datetime.now()])
+
+        
 
        
 
@@ -212,7 +213,7 @@ class HomeView:
         filter_label.grid(row=0, column=0, padx=20, pady=15)
 
 
-        self.filter_today = CTkButton(filter_frame, text=f"Today  {self.tasks_today}", font=("Poppins", 12, "bold"), command=lambda: self.set_filter("Today"), width=50)
+        self.filter_today = CTkButton(filter_frame, text=f"Today", font=("Poppins", 12, "bold"), command=lambda: self.set_filter("Today"), width=50)
         self.filter_today.grid(row=0, column=1,padx=10, pady=15)
 
         self.filter_week = CTkButton(filter_frame, text="This Week", font=("Poppins", 12, "bold"), command=lambda: self.set_filter("This Week"), width=50)
@@ -293,6 +294,7 @@ class HomeView:
 
         if not filtered_tasks:
             self.show_no_tasks_message()
+            self.sub_header_frame.grid_remove()
             return
 
         total_tasks = len(filtered_tasks)
