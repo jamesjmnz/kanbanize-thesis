@@ -80,6 +80,7 @@ class Todo(CTk):
         self.pomodoro_frame2.grid(row=0, column=1, sticky="e", pady=(20,0))
         self.pomodoro_label2 = CTkLabel(self.pomodoro_frame2, text="", font=("Poppins", 14))
         self.pomodoro_label2.grid(row=0, column=0, sticky="w", padx=4, pady=2.5)
+        self.pomodoro_frame2.grid_remove()
 
     def load_icons(self):
         self.delete_logo = CTkImage(light_image=Image.open("assets/delete_icon.png"), dark_image=Image.open("assets/delete_icon.png"), size=(12,12))
