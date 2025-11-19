@@ -228,14 +228,7 @@ class HomeView:
         self.sub_header_frame = CTkFrame(header_frame, fg_color="transparent")
         self.sub_header_frame.grid(row=1, column=0, sticky="ew", pady=(10, 0))
 
-        search_label = CTkLabel(self.sub_header_frame, text="Search Task:", font=("Poppins", 14))
-        search_label.grid(row=0, column=0, sticky="w", padx=(0,30))
-        self.search_entry = CTkEntry(self.sub_header_frame, placeholder_text="What are you looking for?", width=300 )
-        self.search_entry.grid(row=0, column=1, sticky="ew")
-
-        self.sub_header_frame.grid_remove()
-
-        self.search_entry.bind("<KeyRelease>", lambda e: self.is_query(e))
+    
 
         
 
@@ -247,8 +240,7 @@ class HomeView:
         self.current_filter = filter_name
         self.current_page = 1
         # Only delete if there's actual text (not placeholder)
-        if self.search_entry.get():
-            self.search_entry.delete(0, "end")
+      
 
         filters = {
             "Today": self.filter_today,
@@ -527,14 +519,4 @@ class HomeView:
         return list(range(start_page, end_page + 1))
 
 
-    def is_query(self, event=None):
-        query = self.search_entry.get()
-        print(query)
-
-        if len(query) >= 1:
-             tasks = [task for task in self.all_tasks if query.lower() in task["task"]["title"].lower()]     
-             self.apply_filter(tasks)
-        else:
-            self.apply_filter(self.all_tasks)
-        
-       
+  

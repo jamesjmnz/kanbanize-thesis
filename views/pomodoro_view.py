@@ -21,12 +21,14 @@ class PomodoroView:
         self.current_cycle = 0
         self.modes = ["Work", "Short Break", "Long Break"]
         self.funcs = ["Start", "Pause", "Reset"]
+       
         
         self.notifier = DesktopNotifier()
 
 
         self.timer_job = None  # Store the scheduled timer callback ID
         self.build()
+        self.set_mode("Work")
 
     # called by controller (show_pomodoro)
     def build(self):

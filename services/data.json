@@ -2,43 +2,7 @@
     "131321": {
         "title": "Generals",
         "emoji": "\ud83d\ude29",
-        "Backlog": [
-            {
-                "id": 151,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "medium",
-                "due_date": "Nov 04, 2025 - 09:42 AM"
-            },
-            {
-                "id": 151,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "medium",
-                "due_date": "Nov 04, 2025 - 09:42 AM"
-            },
-            {
-                "id": 151,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "medium",
-                "due_date": "Nov 04, 2025 - 09:42 AM"
-            },
-            {
-                "id": 161,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "high",
-                "due_date": "Dec 12, 2025 - 05:55 PM"
-            },
-            {
-                "id": 151,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "medium",
-                "due_date": "Nov 04, 2025 - 09:42 AM"
-            }
-        ],
+        "Backlog": [],
         "To Do": [
             {
                 "id": 141,
@@ -67,6 +31,20 @@
                 "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
                 "priority": "high",
                 "due_date": "Dec 08, 2025 - 07:22 PM"
+            },
+            {
+                "id": 151,
+                "title": "Organize Digital Files",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "medium",
+                "due_date": "Nov 04, 2025 - 09:42 AM"
+            },
+            {
+                "id": 161,
+                "title": "Organize Digital Files",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "high",
+                "due_date": "Dec 12, 2025 - 05:55 PM"
             }
         ],
         "In Progress": [
@@ -101,22 +79,7 @@
                 "due_date": "Nov 01, 2025 - 02:09 PM"
             }
         ],
-        "Done": [
-            {
-                "id": 4,
-                "title": "Clean Bedroom",
-                "note": "Change bedsheets, wipe tables, and organize drawers. Keep the workspace tidy for better focus.",
-                "priority": "medium",
-                "due_date": "Oct 30, 2025 - 07:33 PM"
-            },
-            {
-                "id": 731,
-                "title": "test",
-                "note": "testtt gagana ba kaya kaktapos refactor",
-                "priority": "low",
-                "due_date": "Oct 28, 2025 - 10:40 PM"
-            }
-        ]
+        "Done": []
     },
     "131322": {
         "title": "Worksdwd",
@@ -324,15 +287,7 @@
                 "due_date": "Nov 02, 2025 - 03:30 PM"
             }
         ],
-        "In Progress": [
-            {
-                "id": 404,
-                "title": "Documentation Revision",
-                "note": "Correct format based on adviser feedback.",
-                "priority": "medium",
-                "due_date": "Oct 31, 2025 - 08:00 PM"
-            }
-        ],
+        "In Progress": [],
         "Waiting": [],
         "Done": []
     },
@@ -525,15 +480,6 @@
         "Waiting": [],
         "Done": []
     },
-    "572eafdc-b311-4f86-8a6a-0969b313efb1": {
-        "title": "testqew",
-        "emoji": "\ud83d\ude0e",
-        "Backlog": [],
-        "To-Do": [],
-        "In Progress": [],
-        "Waiting": [],
-        "Done": []
-    },
     "6e86e59d-e22c-4df9-b25d-cd33810e1eb2": {
         "title": "eyew",
         "emoji": "\ud83d\ude48",
@@ -568,6 +514,23 @@
         "To-Do": [],
         "In Progress": [],
         "Waiting": [],
+        "Done": []
+    },
+    "0a85bd58-0eee-4a04-a1a6-2a906235c4ce": {
+        "title": "test",
+        "emoji": "\u2764",
+        "Backlog": [],
+        "To Do": [],
+        "In Progress": [],
+        "Waiting": [
+            {
+                "id": "a48bbd20-2578-41c1-9006-382b3197d361",
+                "title": "d",
+                "note": "",
+                "priority": "high",
+                "due_date": "Nov 18, 2025 - 10:55 AM"
+            }
+        ],
         "Done": []
     }
 }

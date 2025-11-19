@@ -48,7 +48,7 @@ class Todo(CTk):
 
     def create_header(self):
         self.header = CTkFrame(self, fg_color="transparent", height=150)
-        self.header.grid(row=0, column=1, sticky="ew", padx=(20, 110), pady=10)
+        self.header.grid(row=0, column=1, sticky="ew", padx=(60, 110), pady=10)
         self.header.grid_columnconfigure(0, weight=0)
         self.header.grid_columnconfigure(1, weight=1)
         self.header.grid_propagate(False)
@@ -83,7 +83,7 @@ class Todo(CTk):
         self.pomodoro_frame2.grid_remove()
 
     def load_icons(self):
-        self.delete_logo = CTkImage(light_image=Image.open("assets/delete_icon.png"), dark_image=Image.open("assets/delete_icon.png"), size=(12,12))
+        self.delete_logo = CTkImage(light_image=Image.open("assets/delete_icon.png"), dark_image=Image.open("assets/delete_icon.png"), size=(14,14))
         self.edit_logo = CTkImage(light_image=Image.open("assets/edit_icon.png"), size=(12,12))
 
     def create_header_buttons(self):
@@ -148,7 +148,7 @@ class Todo(CTk):
         self.home_view.grid(row=1, column=1, sticky="nsew", pady=20, padx=200)
         self.kanban_view = CTkFrame(self, fg_color="transparent")
         self.pomodoro_view = CTkFrame(self, fg_color="transparent")
-        self.kanban_view.grid(row=1, column=1, sticky="nsew", pady=20, padx=(20, 0))
+        self.kanban_view.grid(row=1, column=1, sticky="nsew", pady=20, padx=(60, 0))
         self.pomodoro_view.grid(row=1, column=1, sticky="nsew", pady=20, padx=(20, 0))
         self.pomodoro_view.grid_remove()
         self.kanban_view.grid_remove()

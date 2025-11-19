@@ -9,8 +9,11 @@ from controllers.view_controller import set_active
 class TaskCard(CTkFrame):
     def __init__(self, master, title, note, due_date, priority, task_id, delete_callback, edit_callback, status, category_id, app):
         super().__init__(master, fg_color="#1a191e")
+        
         self.pack_propagate(True)
         self.app = app
+       
+       
         
 
         if priority == "low":
@@ -31,9 +34,10 @@ class TaskCard(CTkFrame):
         header_card = CTkFrame(self, fg_color="transparent")
         header_card.pack(anchor="w", fill="x", pady=0)
         header_card.grid_columnconfigure(0, weight=1)
+      
 
         CTkFrame(header_card, fg_color=color, width=80, height=5).grid(row=0, column=0, sticky="w", padx=5, pady=(0,0))
-        three_dots = CTkButton(header_card, text="⋮", width=25, height=0, fg_color="transparent", hover_color="#3E3D44", corner_radius=8)
+        three_dots = CTkButton(header_card, text="⋮", width=25, height=0, fg_color="transparent", hover_color="#3E3D44", corner_radius=8, cursor="hand")
         three_dots.grid(row=0, column=1, pady=(5,0), padx=2)
         three_dots.bind("<Button-1>", self.show_menu)
 
@@ -42,12 +46,19 @@ class TaskCard(CTkFrame):
         title_color = "#727272" if is_done else None
         note_font = ("Poppins", 11, "overstrike") if is_done else ("Poppins", 11, "normal")
 
-        CTkLabel(self, wraplength=250, text=title, text_color=title_color, font=title_font).pack(anchor="w", padx=5, pady=0)
-        
-        if len(note.strip()) >= 1:
-            CTkLabel(self, text_color="#727272", wraplength=220, text=note, justify="left", font=note_font).pack(anchor="w", padx=5, pady=0)
+        title_card=CTkLabel(self, wraplength=250, text=title, text_color=title_color, font=title_font)
+        title_card.pack(anchor="w", padx=5, pady=0)
+       
 
-        CTkLabel(self, text_color=date_color, text=due_date, justify="left", font=("Poppins", 10)).pack(anchor="w", padx=5, pady=(0,10))
+
+        if len(note.strip()) >= 1:
+            note_card = CTkLabel(self, text_color="#727272", wraplength=220, text=note, justify="left", font=note_font)
+            note_card.pack(anchor="w", padx=5, pady=0)
+            
+        color_prio = CTkLabel(self, text_color=date_color, text=due_date, justify="left", font=("Poppins", 10))
+        color_prio.pack(anchor="w", padx=5, pady=(0,10))
+       
+
 
         self.menu = tk.Menu(self, tearoff=0, bg="#2b2b2b", fg="white", activebackground="#565b5e", font=("Poppins", 10))
         statuses = ["Backlog", "To Do", "In Progress", "Waiting", "Done"]
@@ -80,6 +91,8 @@ class TaskCard(CTkFrame):
             return True
         else:
             return False
+
+    
 
 
 
@@ -229,7 +242,7 @@ class KanbanView:
                 else:
                     CTkLabel(card_content, text="No tasks found.", font=("Poppins", 15, "bold")).pack(padx=40, pady=20, fill="x")
 
-                footer_kanban = CTkFrame(kanban_frame, fg_color="transparent")
+                footer_kanban = CTkFrame(kanban_frame, fg_color="transparent", corner_radius=20)
                 footer_kanban.grid(row=2, column=0, sticky="ew", padx=5, pady=10)
                 footer_kanban.grid_columnconfigure(0, weight=1)
                 if status != "Done":
@@ -239,8 +252,10 @@ class KanbanView:
                         fg_color="transparent",
                         command=lambda col=status, cat=category_id: open_add_modal(self.app, cat, col),
                     )
+                    btn1.grid(row=0, column=0, sticky="ew", pady=5)
                 else:
                     is_disable = "disabled" if len(tasks) <= 0 else "normal"
+                  
                     btn1 = CTkButton(
                         footer_kanban,
                         state=is_disable,
@@ -248,8 +263,9 @@ class KanbanView:
                         fg_color="#2a2a2a",
                         command=lambda cat=category_id, col=status: delete_all_task(self.app, cat, col),
                     )
+                     
                
-                btn1.grid(row=0, column=0, sticky="ew", pady=5)
+                    btn1.grid(row=0, column=0, sticky="ew", pady=5)
 
 
     def sort_by_priority(self, tasks, reverse=True):
