@@ -10,8 +10,11 @@ class TaskCard(CTkFrame):
     def __init__(self, master, title, note, due_date, priority, task_id, delete_callback, edit_callback, status, category_id, app):
         super().__init__(master, fg_color="#1a191e")
         
+
         self.pack_propagate(True)
         self.app = app
+       
+       
        
        
         
@@ -79,6 +82,7 @@ class TaskCard(CTkFrame):
             label="Delete Task",
             command=lambda: delete_callback(self.app, category_id, status, task_id),
         )
+      
 
     def show_menu(self, event):
         self.menu.tk_popup(event.x_root, event.y_root)
@@ -91,6 +95,11 @@ class TaskCard(CTkFrame):
             return True
         else:
             return False
+
+  
+
+
+    
 
     
 

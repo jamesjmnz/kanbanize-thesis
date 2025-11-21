@@ -480,19 +480,29 @@ class HomeView:
         self.info_pages_label = CTkLabel(self.info_frame, text=f"Page {self.current_page} out of {max_page}", font=("Poppins", 12))
         self.info_pages_label.grid(row=0, column=1, sticky="w", padx=25)
 
+        
+
         self.buttons_frame = CTkFrame(self.pagination_frame, fg_color="transparent")
         self.buttons_frame.grid(row=0, column=1, sticky="e", pady=10)
-        self.prev_btn = CTkButton(self.buttons_frame, text="Previous", command=self.go_to_prev, state="disabled" if self.current_page == 1 else "normal")
-        self.prev_btn.grid(row=0, column=0, sticky="w", padx=10,)
+
+        self.first_btn = CTkButton(self.buttons_frame, text="<<", command=self.go_to_first, state="disabled" if self.current_page == 1 else "normal", font=("Poppins", 14), width=5)
+        self.first_btn.grid(row=0, column=0, sticky="w", padx=10,)
+
+
+        self.prev_btn = CTkButton(self.buttons_frame, text="<", command=self.go_to_prev, state="disabled" if self.current_page == 1 else "normal", font=("Poppins", 14), width=5)
+        self.prev_btn.grid(row=0, column=1, sticky="w", padx=10,)
 
         page_numbers = self.get_page_num(max_page)
 
-        for i, page in enumerate(page_numbers, 1):
+        for i, page in enumerate(page_numbers, 2):
             page_btn = CTkButton(self.buttons_frame, text=str(page), width=30, fg_color="#4a90e2" if page == self.current_page else "#2a2a2a", command=lambda p=page: self.go_to_page(p))
             page_btn.grid(row=0, column=i, padx=5, pady=3)
 
-        self.next_btn = CTkButton(self.buttons_frame, text="Next", command=self.go_to_next, state="disabled" if self.current_page == max_page else "normal")
-        self.next_btn.grid(row=0, column=6, sticky="w", padx=10)
+        self.next_btn = CTkButton(self.buttons_frame, text=">", command=self.go_to_next, state="disabled" if self.current_page == max_page else "normal", font=("Poppins", 14), width=5)
+        self.next_btn.grid(row=0, column=7, sticky="w", padx=10)
+
+        self.last_btn = CTkButton(self.buttons_frame, text=">>", command= lambda: self.go_to_last(max_page), state="disabled" if self.current_page == max_page else "normal", font=("Poppins", 14), width=5)
+        self.last_btn.grid(row=0, column=8, sticky="w", padx=10,)
 
     
     def go_to_next(self):
@@ -506,6 +516,14 @@ class HomeView:
 
     def go_to_page(self, page_num):
         self.current_page = page_num
+        self.apply_filter()
+
+    def go_to_first(self):
+        self.current_page = 1
+        self.apply_filter()
+
+    def go_to_last(self, max_page):
+        self.current_page = max_page
         self.apply_filter()
 
     
