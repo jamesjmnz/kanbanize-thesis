@@ -22,6 +22,7 @@ class Todo(CTk):
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(1, weight=1)
         self.load_initial_data()
+        self.resizable(False, False)
         self.create_header()
         self.create_sidebar()
         self.create_views()
