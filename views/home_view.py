@@ -201,8 +201,8 @@ class HomeView:
 
         title_frame = CTkFrame(header_frame, fg_color="transparent")
         title_frame.grid(row=0, column=0, sticky="w")
-        title_label = CTkLabel(title_frame, text="Upcoming Tasks", font=("Poppins", 24, "bold"))
-        title_label.grid(row=0, column=0, sticky="w")
+        self.title_label = CTkLabel(title_frame, text="Upcoming Tasks", font=("Poppins", 24, "bold"))
+        self.title_label.grid(row=0, column=0, sticky="w")
         self.stats_label = CTkLabel(title_frame, text=f"0 tasks for today", font=("Poppins", 12), text_color="#888888")
         self.stats_label.grid(row=1, column=0, sticky="w")
         
@@ -315,6 +315,13 @@ class HomeView:
     def filter_tasks(self, tasks, filter_type):
         overdue_today = datetime.now()
         today = datetime.now().date()
+
+       
+
+        if filter_type == "Overdue":
+            self.title_label.configure(text="Overdue Tasks")
+        else:
+            self.title_label.configure(text="Upcoming Tasks")
 
         if filter_type == "Today":
             return [task for task in tasks if self.get_task_date(task["task"]) == today and self.get_task_overdue(task["task"]) > overdue_today ]
