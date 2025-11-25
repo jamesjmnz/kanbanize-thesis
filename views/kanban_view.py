@@ -15,9 +15,6 @@ class TaskCard(CTkFrame):
         self.app = app
        
        
-       
-       
-        
 
         if priority == "low":
             color = "#6a94ce"
@@ -30,6 +27,11 @@ class TaskCard(CTkFrame):
 
         if overdue:
             date_color = "red"
+
+            if status != "Backlog":
+                move_task_final(self.app, category_id, status, "Backlog", task_id)
+            
+            
         else:
             date_color = "#727272"
 
@@ -95,6 +97,7 @@ class TaskCard(CTkFrame):
             return True
         else:
             return False
+
 
   
 
@@ -281,5 +284,9 @@ class KanbanView:
         priority_order = {"high": 1, "medium": 2, "low": 3}
         return sorted(tasks, key=lambda t: priority_order[t["priority"]], reverse=reverse)
 
+
     def sort_by_date(self, tasks, reverse=True):
         return sorted(tasks, key=lambda t: datetime.strptime(t["due_date"], "%b %d, %Y - %I:%M %p"), reverse=reverse)
+
+
+    
