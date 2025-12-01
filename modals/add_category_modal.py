@@ -23,7 +23,7 @@ class AddCategoryModal(CTkToplevel):
         emoji_frame = CTkFrame(self, fg_color="transparent")
         emoji_frame.grid(row=1, column=0, sticky="ew", padx=20, pady=10)
         emoji_frame.grid_columnconfigure(0, weight=1)
-        self.emoji_label = CTkLabel(emoji_frame, text="Add Emoji", font=("Poppins", 14))
+        self.emoji_label = CTkLabel(emoji_frame, text="Add Emoji (Optional)", font=("Poppins", 14))
         self.emoji_label.grid(row=0, column=0, sticky="w")
         self.emoji_entry = CTkEntry(emoji_frame, placeholder_text="Pick an emoji like 🔥, 📚, 💼...")
         self.emoji_entry.grid(row=1, column=0, sticky="ew")
@@ -78,22 +78,14 @@ class AddCategoryModal(CTkToplevel):
         missing = []
 
 
-        if not emoji:
-            missing.append("Emoji")
-            msg5 = CTkMessagebox(title="Emoji Field", message="Please input valid emoji.", icon="warning", option_1="Continue")
-            msg5.get()
-            self.focus_force()
-            return
-
         if not title:
             missing.append("Title")
         
-        if len(emoji) >=1:
+        if len(emoji) >= 1:
             if emoji not in emojis:
                 msg2 = CTkMessagebox(title="Emoji Field", message="Please input valid emoji.", icon="warning", option_1="Continue")
                 msg2.get()
                 self.focus_force()
-               
                 return
 
         if missing:
@@ -112,6 +104,6 @@ class AddCategoryModal(CTkToplevel):
 
         
         
-        add_category(id, title, emoji)
+        add_category(id, title, emoji if emoji else "")
         self.set_active_creator(self, str(id))
         self.destroy()

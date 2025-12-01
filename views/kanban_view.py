@@ -160,10 +160,14 @@ class KanbanView:
                 emoji_text_label = CTkFrame(btn_frame, fg_color="transparent")
                 emoji_text_label.grid(row=0, column=0, sticky="w", pady=5, padx=5)
                 emoji = category_data.get("emoji", "")
-                emoji_label = CTkLabel(emoji_text_label, text=emoji)
-                emoji_label.grid(row=0, column=0, pady=1, padx=(0,5))
                 title_label = CTkLabel(emoji_text_label, text=category_data.get("title", ""), font=("Arial", 14, "bold"))
-                title_label.grid(row=0, column=1, pady=1, padx=(5,0))
+                if emoji:
+                    emoji_label = CTkLabel(emoji_text_label, text=emoji)
+                    emoji_label.grid(row=0, column=0, pady=1, padx=(0,5))
+                    title_label.grid(row=0, column=1, pady=1, padx=(5,0))
+                    emoji_label.bind("<Button-1>", lambda e, c=category_id: set_active(self.app, c))
+                else:
+                    title_label.grid(row=0, column=0, pady=1, padx=0)
                 total_label = CTkLabel(btn_frame, text=total_tasks)
                 total_label.grid(row=0, column=1, pady=1, padx=5)
                 
@@ -171,7 +175,6 @@ class KanbanView:
                 btn_frame.bind("<Button-1>", lambda e, c=category_id: set_active(self.app, c))
                 title_label.bind("<Button-1>", lambda e, c=category_id: set_active(self.app, c))
                 total_label.bind("<Button-1>", lambda e, c=category_id: set_active(self.app, c))
-                emoji_label.bind("<Button-1>", lambda e, c=category_id: set_active(self.app, c))
 
 
     def load_kanban(self, category_id, sort=None, sort_prio="Default", search_query=None):

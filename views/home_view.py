@@ -34,7 +34,10 @@ class HomeTaskCard(CTkFrame):
         header_frame.grid(row=0, column=0, sticky="ew", pady=(0,5))
         header_frame.grid_columnconfigure(0, weight=1)
 
-        genre_emoji_label = CTkLabel(header_frame, text=f'{genre_emoji}   {genre_title}', font=("Poppins", 15, "bold"), text_color="#b0b0b0")
+        if genre_emoji:
+            genre_emoji_label = CTkLabel(header_frame, text=f'{genre_emoji}   {genre_title}', font=("Poppins", 15, "bold"), text_color="#b0b0b0")
+        else:
+            genre_emoji_label = CTkLabel(header_frame, text=genre_title, font=("Poppins", 15, "bold"), text_color="#b0b0b0")
         genre_emoji_label.grid(row=0, column=0, sticky="w")
 
         category_badge = CTkFrame(header_frame, fg_color="#3a3a3a", corner_radius=8)

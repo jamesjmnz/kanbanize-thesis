@@ -26,7 +26,7 @@ class EditCategoryModal(CTkToplevel):
         self.emoji_frame = CTkFrame(self, fg_color="transparent")
         self.emoji_frame.grid(row=1, column=0, sticky="ew", padx=20, pady=10)
         self.emoji_frame.grid_columnconfigure(0, weight=1)
-        self.emoji_label = CTkLabel(self.emoji_frame, text="Enter emoji:", font=("Poppins", 14))
+        self.emoji_label = CTkLabel(self.emoji_frame, text="Enter emoji (Optional):", font=("Poppins", 14))
         self.emoji_label.grid(row=0, column=0, sticky="w")
         self.emoji_entry = CTkEntry(self.emoji_frame, placeholder_text="Enter emoji: ")
         self.emoji_entry.insert(0, emoji)
@@ -71,8 +71,6 @@ class EditCategoryModal(CTkToplevel):
         emojis = load_emojis["emojis"]
 
         missing = []
-        if not emoji:
-            missing.append("Emoji")
         if not title:
             missing.append("Title")
         if missing:
@@ -86,13 +84,13 @@ class EditCategoryModal(CTkToplevel):
             msg.get()
             self.focus_force()
             return
-        if emoji not in emojis:
+        if len(emoji) >= 1 and emoji not in emojis:
             msg = CTkMessagebox(title="Invalid Input", message="Please enter a valid emoji", option_1="Continue", button_color=("#2a2a2a"))
             msg.get()
             self.focus_force()
             return
             
-        edit_category(self.category_id, emoji, title)
+        edit_category(self.category_id, emoji if emoji else "", title)
         self.destroy()
         self.refresh_header()
         self.on_add()

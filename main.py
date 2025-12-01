@@ -62,12 +62,18 @@ class Todo(CTk):
         self.title_emoji_frame.grid(row=0, column=0, sticky="w", pady=(20,0), padx=(10,0))
         self.title_emoji_frame.grid_columnconfigure(1, weight=1)
         self.emoji = self.active_data.get("emoji", "")
-        self.emoji_frame = CTkFrame(self.title_emoji_frame, fg_color="#3E3D44")
-        self.emoji_frame.grid(row=0, column=0, sticky="w")
-        self.emoji_label = CTkLabel(self.emoji_frame, corner_radius=6, text=self.emoji, font=("Arial", 40))
-        self.emoji_label.pack(padx=5, pady=5)
-        self.title_label = CTkLabel(self.title_emoji_frame, text=self.active_data.get("title", ""), font=("Poppins", 28, "bold"))
-        self.title_label.grid(row=0, column=1, sticky="w", padx=10)
+        if self.emoji:
+            self.emoji_frame = CTkFrame(self.title_emoji_frame, fg_color="#3E3D44")
+            self.emoji_frame.grid(row=0, column=0, sticky="w")
+            self.emoji_label = CTkLabel(self.emoji_frame, corner_radius=6, text=self.emoji, font=("Arial", 40))
+            self.emoji_label.pack(padx=5, pady=5)
+            self.title_label = CTkLabel(self.title_emoji_frame, text=self.active_data.get("title", ""), font=("Poppins", 28, "bold"))
+            self.title_label.grid(row=0, column=1, sticky="w", padx=10)
+        else:
+            self.emoji_frame = None
+            self.emoji_label = None
+            self.title_label = CTkLabel(self.title_emoji_frame, text=self.active_data.get("title", ""), font=("Poppins", 28, "bold"))
+            self.title_label.grid(row=0, column=0, sticky="w", padx=0)
 
      
 

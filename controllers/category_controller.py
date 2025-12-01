@@ -28,7 +28,8 @@ def delete_category_final(app, category_id):
         if not app.kanban_data:
             app.active_section = None
             app.active_data = {"emoji": "📝", "title": "No Data Available"}
-            app.emoji_label.configure(text="📝")
+            if app.emoji_label is not None:
+                app.emoji_label.configure(text="📝")
             app.title_label.configure(text="No Data Available")
             app.default_category_id = None
             app.header_filters.grid_remove()
