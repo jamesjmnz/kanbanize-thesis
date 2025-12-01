@@ -28,8 +28,6 @@ class TaskCard(CTkFrame):
         if overdue:
             date_color = "red"
 
-            if status != "Backlog":
-                move_task_final(self.app, category_id, status, "Backlog", task_id)
             
             
         else:

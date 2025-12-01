@@ -32,7 +32,6 @@ class InfoModal(CTkToplevel):
    • Visual project summaries
 
 📋 Kanban Board
-   • Drag-and-drop task management
    • Customizable project categories
    • Priority and date sorting
    • Task creation and editing
@@ -41,7 +40,6 @@ class InfoModal(CTkToplevel):
    • Focused work sessions
    • Break reminders
    • Productivity tracking
-   • Customizable timer settings
 
 🎨 Customization
    • Dark theme interface

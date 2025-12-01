@@ -11,9 +11,9 @@ class PomodoroView:
         self.parent = app.pomodoro_view  # target container inside main
         self.is_running = False
         self.active_mode = "Work"
-        self.work_time = 1
-        self.short_break = 2
-        self.long_break = 3
+        self.work_time = 25
+        self.short_break = 5
+        self.long_break = 15
         self.active_time = self.work_time * 60
         self.active_color = "#1f2a44"
         self.completed_work = 0

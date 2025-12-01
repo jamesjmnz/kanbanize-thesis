@@ -8,122 +8,74 @@
                 "title": "Organize Digital Files",
                 "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
                 "priority": "low",
-                "due_date": "Nov 22, 2025 - 10:25 AM"
+                "due_date": "Dec 15, 2025 - 10:25 AM"
             },
             {
                 "id": 312313112919,
                 "title": "Organize Digital Files",
                 "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
                 "priority": "low",
-                "due_date": "Nov 22, 2025 - 10:25 AM"
-            },
-            {
-                "id": 142,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "low",
-                "due_date": "Nov 22, 2025 - 10:25 AM"
-            },
-            {
-                "id": 1125,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "high",
-                "due_date": "Dec 08, 2025 - 07:22 PM"
-            },
-            {
-                "id": 161,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "high",
-                "due_date": "Dec 12, 2025 - 05:55 PM"
+                "due_date": "Dec 15, 2025 - 10:25 AM"
             },
             {
                 "id": 141,
                 "title": "Organize Digital Files",
                 "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
                 "priority": "low",
-                "due_date": "Nov 22, 2025 - 10:25 AM"
+                "due_date": "Dec 15, 2025 - 10:25 AM"
             },
             {
                 "id": 141123,
                 "title": "Organize Digital Files",
                 "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
                 "priority": "low",
-                "due_date": "Nov 22, 2025 - 10:25 AM"
+                "due_date": "Dec 15, 2025 - 10:25 AM"
             },
             {
                 "id": 14141,
                 "title": "Organize Digital Files",
                 "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
                 "priority": "low",
-                "due_date": "Nov 22, 2025 - 10:25 AM"
-            },
-            {
-                "id": 1411241,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "low",
-                "due_date": "Nov 22, 2025 - 10:25 AM"
-            },
-            {
-                "id": 8,
-                "title": "Digital Calendar Setup",
-                "note": "Input important dates and reminders for the month. Sync across devices to stay updated.",
-                "priority": "medium",
-                "due_date": "Nov 25, 2025 - 11:49 AM"
-            },
-            {
-                "id": 14151512,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "low",
-                "due_date": "Nov 22, 2025 - 10:25 AM"
-            },
-            {
-                "id": 101,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "medium",
-                "due_date": "Nov 01, 2025 - 02:09 PM"
+                "due_date": "Dec 15, 2025 - 10:25 AM"
             },
             {
                 "id": 1415125125,
                 "title": "Organize Digital Files",
                 "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
                 "priority": "low",
-                "due_date": "Nov 22, 2025 - 10:25 AM"
-            },
-            {
-                "id": 120,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "medium",
-                "due_date": "Nov 05, 2025 - 04:17 PM"
-            },
-            {
-                "id": 1514124124,
-                "title": "Organize Digital Files",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "medium",
-                "due_date": "Nov 04, 2025 - 09:55 AM"
-            },
-            {
-                "id": 141313123,
-                "title": "Organize Digital Files123",
-                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
-                "priority": "low",
-                "due_date": "Nov 22, 2025 - 10:25 AM"
-            },
+                "due_date": "Dec 15, 2025 - 10:25 AM"
+            }
+        ],
+        "To Do": [
             {
                 "id": "e4d9d887-6819-46c1-8d2d-93975fe49399",
                 "title": "test",
                 "note": "tset",
                 "priority": "low",
-                "due_date": "Dec 13, 2025 - 08:00 PM"
+                "due_date": "Dec 05, 2025 - 08:00 PM"
+            },
+            {
+                "id": 1125,
+                "title": "Organize Digital Files",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "high",
+                "due_date": "Dec 06, 2025 - 07:22 PM"
+            },
+            {
+                "id": 8,
+                "title": "Digital Calendar Setup",
+                "note": "Input important dates and reminders for the month. Sync across devices to stay updated.",
+                "priority": "medium",
+                "due_date": "Dec 07, 2025 - 11:49 AM"
+            },
+            {
+                "id": 101,
+                "title": "Organize Digital Files",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "medium",
+                "due_date": "Dec 03, 2025 - 02:09 PM"
             }
         ],
-        "To Do": [],
         "In Progress": [
             {
                 "id": "20c2aa76-70eb-4f43-abe8-4b3da0a1d2df",
@@ -131,10 +83,68 @@
                 "note": "wewew",
                 "priority": "low",
                 "due_date": "Dec 27, 2025 - 07:05 PM"
+            },
+            {
+                "id": 161,
+                "title": "Organize Digital Files",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "high",
+                "due_date": "Dec 04, 2025 - 05:55 PM"
+            },
+            {
+                "id": 120,
+                "title": "Organize Digital Files",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "medium",
+                "due_date": "Dec 05, 2025 - 04:17 PM"
             }
         ],
-        "Waiting": [],
-        "Done": []
+        "Waiting": [
+            {
+                "id": "2cd37894-f0ab-4523-b6df-d34314264375",
+                "title": "tset",
+                "note": "tsetsetsetsetse",
+                "priority": "low",
+                "due_date": "Dec 03, 2025 - 09:00 AM"
+            },
+            {
+                "id": 1411241,
+                "title": "Organize Digital Files",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "low",
+                "due_date": "Dec 15, 2025 - 10:25 AM"
+            }
+        ],
+        "Done": [
+            {
+                "id": 14151512,
+                "title": "Organize Digital Files",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "low",
+                "due_date": "Dec 15, 2025 - 10:25 AM"
+            },
+            {
+                "id": 1514124124,
+                "title": "Organize Digital Files",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "medium",
+                "due_date": "Dec 14, 2025 - 09:55 AM"
+            },
+            {
+                "id": 141313123,
+                "title": "Organize Digital Files123",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "low",
+                "due_date": "Dec 15, 2025 - 10:25 AM"
+            },
+            {
+                "id": 142,
+                "title": "Organize Digital Files",
+                "note": "Sort old folders by category and rename files consistently. Keep only essential documents to reduce clutter.",
+                "priority": "low",
+                "due_date": "Dec 15, 2025 - 10:25 AM"
+            }
+        ]
     },
     "131325": {
         "title": "Fitness & Health",
@@ -145,27 +155,37 @@
                 "title": "Buy Dumbbells Set",
                 "note": "Look for adjustable set with 10kg-20kg range.",
                 "priority": "low",
-                "due_date": "Nov 09, 2025 - 11:30 AM"
-            },
-            {
-                "id": 3041241243,
-                "title": "Start 30-Day Plank Challenge",
-                "note": "Track progress daily. Increase duration gradually.",
-                "priority": "high",
-                "due_date": "Nov 11, 2025 - 07:00 AM"
-            },
+                "due_date": "Dec 05, 2025 - 11:30 AM"
+            }
+        ],
+        "To Do": [
             {
                 "id": 304124141,
                 "title": "Plan Weekly Meal Prep",
                 "note": "Focus on high-protein meals and balanced macros.",
                 "priority": "medium",
-                "due_date": "Nov 01, 2025 - 10:00 AM"
+                "due_date": "Dec 02, 2025 - 10:00 AM"
             }
         ],
-        "To Do": [],
-        "In Progress": [],
+        "In Progress": [
+            {
+                "id": 3041241243,
+                "title": "Start 30-Day Plank Challenge",
+                "note": "Track progress daily. Increase duration gradually.",
+                "priority": "high",
+                "due_date": "Dec 06, 2025 - 07:00 AM"
+            }
+        ],
         "Waiting": [],
-        "Done": []
+        "Done": [
+            {
+                "id": 3041241244,
+                "title": "Morning Jog Routine",
+                "note": "Complete 3km run around the neighborhood park.",
+                "priority": "medium",
+                "due_date": "Dec 01, 2025 - 06:00 AM"
+            }
+        ]
     },
     "131326": {
         "title": "College Tasks",
@@ -176,27 +196,44 @@
                 "title": "Prepare for Midterm Exam",
                 "note": "Review all chapters in Programming 101 and Networking Essentials.",
                 "priority": "high",
-                "due_date": "Nov 20, 2025 - 09:00 AM"
-            },
+                "due_date": "Nov 29, 2025 - 09:00 AM"
+            }
+        ],
+        "To Do": [
             {
                 "id": 40412342142,
                 "title": "Update Portfolio Website",
                 "note": "Add new Python and React projects before presentation day.",
                 "priority": "medium",
-                "due_date": "Nov 27, 2025 - 11:00 PM"
-            },
+                "due_date": "Dec 20, 2025 - 11:00 PM"
+            }
+        ],
+        "In Progress": [
             {
                 "id": 40123525213521353,
                 "title": "Group Meeting - Capstone Project",
                 "note": "Discuss API integration with backend team via Zoom.",
                 "priority": "medium",
-                "due_date": "Nov 02, 2025 - 03:30 PM"
+                "due_date": "Dec 07, 2025 - 03:30 PM"
             }
         ],
-        "To Do": [],
-        "In Progress": [],
         "Waiting": [],
-        "Done": []
+        "Done": [
+            {
+                "id": 4041241242,
+                "title": "Submit Lab Report",
+                "note": "Complete analysis of network protocols experiment.",
+                "priority": "high",
+                "due_date": "Dec 01, 2025 - 11:59 PM"
+            },
+            {
+                "id": 4041241243,
+                "title": "Review Lecture Notes",
+                "note": "Go through Database Systems slides from last week.",
+                "priority": "medium",
+                "due_date": "Dec 02, 2025 - 08:00 PM"
+            }
+        ]
     },
     "131327": {
         "title": "Church Ministries",
@@ -207,27 +244,37 @@
                 "title": "Prepare Youth Worship Lineup",
                 "note": "Select 4 uplifting songs and create slides for projection.",
                 "priority": "medium",
-                "due_date": "Nov 03, 2025 - 05:45 PM"
-            },
+                "due_date": "Dec 11, 2025 - 05:45 PM"
+            }
+        ],
+        "To Do": [
             {
                 "id": 50521352152,
                 "title": "Meeting with Pastor",
                 "note": "Discuss upcoming team-building activity and schedule.",
                 "priority": "medium",
-                "due_date": "Nov 04, 2025 - 10:30 AM"
-            },
+                "due_date": "Dec 16, 2025 - 10:30 AM"
+            }
+        ],
+        "In Progress": [],
+        "Waiting": [
             {
                 "id": 5052135214,
                 "title": "Event Permit Approval",
                 "note": "Waiting for barangay approval for outdoor service.",
                 "priority": "high",
-                "due_date": "Nov 06, 2025 - 09:30 AM"
+                "due_date": "Dec 09, 2025 - 09:30 AM"
             }
         ],
-        "To Do": [],
-        "In Progress": [],
-        "Waiting": [],
-        "Done": []
+        "Done": [
+            {
+                "id": 5052135216,
+                "title": "Sunday Service Preparation",
+                "note": "Prepare sermon notes and coordinate with worship team.",
+                "priority": "high",
+                "due_date": "Dec 01, 2025 - 10:00 AM"
+            }
+        ]
     },
     "131328": {
         "title": "Finance & Budget",
@@ -238,35 +285,14 @@
                 "title": "Track Monthly Expenses",
                 "note": "Record October and November transactions in Notion.",
                 "priority": "medium",
-                "due_date": "Nov 10, 2025 - 07:30 PM"
-            },
-            {
-                "id": 6041242142,
-                "title": "Start Emergency Fund",
-                "note": "Transfer 10% of allowance to savings account.",
-                "priority": "high",
-                "due_date": "Nov 05, 2025 - 08:00 AM"
+                "due_date": "Dec 13, 2025 - 07:30 PM"
             },
             {
                 "id": 601242141243,
                 "title": "Check GCash Transactions",
                 "note": "Review for unnecessary subscriptions and cancel unused services.",
                 "priority": "low",
-                "due_date": "Nov 08, 2025 - 09:00 PM"
-            },
-            {
-                "id": "becc2abe-ab7c-4e94-a64a-eaad771da362",
-                "title": "test",
-                "note": "test",
-                "priority": "low",
-                "due_date": "Nov 14, 2025 - 09:35 AM"
-            },
-            {
-                "id": "38e268e0-a086-49e6-8403-3dd5111084e5",
-                "title": "this is a test",
-                "note": "",
-                "priority": "low",
-                "due_date": "Nov 28, 2025 - 09:35 AM"
+                "due_date": "Dec 17, 2025 - 09:00 PM"
             }
         ],
         "To Do": [
@@ -278,40 +304,88 @@
                 "due_date": "Dec 19, 2025 - 02:50 PM"
             }
         ],
-        "In Progress": [],
-        "Waiting": [],
-        "Done": []
+        "In Progress": [
+            {
+                "id": 6041242142,
+                "title": "Start Emergency Fund",
+                "note": "Transfer 10% of allowance to savings account.",
+                "priority": "high",
+                "due_date": "Dec 04, 2025 - 08:00 AM"
+            }
+        ],
+        "Waiting": [
+            {
+                "id": 60521352513521522,
+                "title": "Bank Statement Review",
+                "note": "Waiting for December bank statement to arrive.",
+                "priority": "low",
+                "due_date": "Dec 05, 2025 - 02:00 PM"
+            }
+        ],
+        "Done": [
+            {
+                "id": "38e268e0-a086-49e6-8403-3dd5111084e5",
+                "title": "this is a test",
+                "note": "",
+                "priority": "low",
+                "due_date": "Nov 28, 2025 - 09:35 AM"
+            },
+            {
+                "id": "becc2abe-ab7c-4e94-a64a-eaad771da362",
+                "title": "test",
+                "note": "test",
+                "priority": "low",
+                "due_date": "Dec 21, 2025 - 09:35 AM"
+            }
+        ]
     },
     "131330": {
         "title": "Home & Chores",
         "emoji": "\ud83c\udfe0",
         "Backlog": [
             {
-                "id": 8041234231421,
-                "title": "Clean Bathroom",
-                "note": "Scrub tiles and disinfect surfaces thoroughly.",
+                "id": 80341234214213,
+                "title": "Rearrange Bedroom",
+                "note": "Move desk near window for better lighting.",
                 "priority": "medium",
-                "due_date": "Oct 31, 2025 - 04:45 PM"
-            },
+                "due_date": "Dec 22, 2025 - 09:00 AM"
+            }
+        ],
+        "To Do": [
             {
                 "id": 80242341242142,
                 "title": "Laundry Day",
                 "note": "Separate whites, colors, and delicates before washing.",
                 "priority": "low",
-                "due_date": "Nov 03, 2025 - 11:00 AM"
+                "due_date": "Dec 02, 2025 - 11:00 AM"
             },
             {
-                "id": 80341234214213,
-                "title": "Rearrange Bedroom",
-                "note": "Move desk near window for better lighting.",
+                "id": 8041234231422,
+                "title": "Grocery Shopping",
+                "note": "Buy ingredients for weekly meal prep and household essentials.",
                 "priority": "medium",
-                "due_date": "Nov 05, 2025 - 09:00 AM"
+                "due_date": "Dec 03, 2025 - 04:00 PM"
             }
         ],
-        "To Do": [],
-        "In Progress": [],
+        "In Progress": [
+            {
+                "id": 8041234231423,
+                "title": "Deep Clean Kitchen",
+                "note": "Clean oven, refrigerator, and organize pantry shelves.",
+                "priority": "medium",
+                "due_date": "Dec 06, 2025 - 10:00 AM"
+            }
+        ],
         "Waiting": [],
-        "Done": []
+        "Done": [
+            {
+                "id": 8041234231421,
+                "title": "Clean Bathroom",
+                "note": "Scrub tiles and disinfect surfaces thoroughly.",
+                "priority": "medium",
+                "due_date": "Nov 29, 2025 - 04:45 PM"
+            }
+        ]
     },
     "131331": {
         "title": "Creative Projects",
@@ -322,27 +396,44 @@
                 "title": "Sketch Character Concepts",
                 "note": "Create 3 versions of the same character with different outfits.",
                 "priority": "medium",
-                "due_date": "Nov 09, 2025 - 07:30 PM"
+                "due_date": "Dec 23, 2025 - 07:30 PM"
             },
+            {
+                "id": 9051235252,
+                "title": "Write Short Story Draft",
+                "note": "Complete first 1000 words of sci-fi narrative.",
+                "priority": "low",
+                "due_date": "Dec 07, 2025 - 08:00 PM"
+            }
+        ],
+        "To Do": [
             {
                 "id": 90512352315212,
                 "title": "Design Competition Entry",
                 "note": "Join the 'Pixels' poster contest on AI innovation.",
                 "priority": "high",
-                "due_date": "Nov 14, 2025 - 11:00 PM"
-            },
+                "due_date": "Dec 24, 2025 - 11:00 PM"
+            }
+        ],
+        "In Progress": [
             {
                 "id": 90213521352153,
                 "title": "Edit Short Film",
                 "note": "Add transitions, sync audio, and finalize color grading.",
                 "priority": "medium",
-                "due_date": "Nov 07, 2025 - 10:20 AM"
+                "due_date": "Dec 25, 2025 - 10:20 AM"
             }
         ],
-        "To Do": [],
-        "In Progress": [],
         "Waiting": [],
-        "Done": []
+        "Done": [
+            {
+                "id": 9051235253,
+                "title": "Photography Session",
+                "note": "Capture urban landscape photos for portfolio.",
+                "priority": "medium",
+                "due_date": "Dec 01, 2025 - 03:00 PM"
+            }
+        ]
     },
     "131332": {
         "title": "Tech Experiments",
@@ -353,26 +444,51 @@
                 "title": "Try New Python Libraries",
                 "note": "Explore rich, typer, and pydantic for CLI tools.",
                 "priority": "low",
-                "due_date": "Nov 06, 2025 - 08:15 PM"
+                "due_date": "Dec 26, 2025 - 08:15 PM"
             },
+            {
+                "id": 1051235252102,
+                "title": "Setup Development Environment",
+                "note": "Configure VS Code extensions and install necessary tools.",
+                "priority": "medium",
+                "due_date": "Dec 02, 2025 - 06:00 PM"
+            }
+        ],
+        "To Do": [
             {
                 "id": 1051235213512302,
                 "title": "Test Supabase Edge Functions",
                 "note": "Deploy a sample function for automated task reminders.",
                 "priority": "medium",
-                "due_date": "Nov 09, 2025 - 09:50 AM"
-            },
+                "due_date": "Dec 28, 2025 - 09:50 AM"
+            }
+        ],
+        "In Progress": [
             {
                 "id": 10051235152153,
                 "title": "Build AI Prompt Helper",
                 "note": "Use OpenAI API to auto-suggest coding tips in Kanbanize.",
                 "priority": "high",
-                "due_date": "Nov 04, 2025 - 06:00 PM"
+                "due_date": "Dec 29, 2025 - 06:00 PM"
             }
         ],
-        "To Do": [],
-        "In Progress": [],
-        "Waiting": [],
-        "Done": []
+        "Waiting": [
+            {
+                "id": 1051235252103,
+                "title": "API Key Approval",
+                "note": "Waiting for admin approval to access production API.",
+                "priority": "high",
+                "due_date": "Dec 04, 2025 - 12:00 PM"
+            }
+        ],
+        "Done": [
+            {
+                "id": 1051235252104,
+                "title": "Code Review Session",
+                "note": "Review pull requests from team members.",
+                "priority": "medium",
+                "due_date": "Dec 01, 2025 - 02:00 PM"
+            }
+        ]
     }
 }
